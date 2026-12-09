@@ -16,13 +16,15 @@
     html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden; background: #0f172a; color: #111827; }
     #map { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; }
     .overlay { position: fixed; inset: 0; z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom)) 14px; }
-    .card { pointer-events: auto; background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 18px; padding: 14px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
-    .header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
-    .title-wrap { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; }
-    .badge-active { display: none; align-items: center; gap: 5px; background: rgba(239,68,68,0.14); color: #dc2626; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .card { pointer-events: auto; background: rgba(255,255,255,0.93); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-radius: 18px; padding: 13px; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+    .title-wrap { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 16px; }
+    .top-actions { display: flex; align-items: center; gap: 6px; }
+    .pill-btn { border: none; border-radius: 999px; background: rgba(17,24,39,0.08); color: #111827; font-size: 12px; font-weight: 700; padding: 5px 10px; cursor: pointer; }
+    .badge-active { display: none; align-items: center; gap: 5px; background: rgba(239,68,68,0.14); color: #dc2626; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; }
     .badge-active.show { display: inline-flex; }
-    .dot-pulse { width: 8px; height: 8px; border-radius: 50%; background: #dc2626; animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+    .dot-pulse { width: 7px; height: 7px; border-radius: 50%; background: #dc2626; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
     .section-label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; color: #6b7280; }
     .edit-btn { background: none; border: none; color: #ea580c; font-weight: 700; font-size: 12px; padding: 2px 4px; cursor: pointer; }
     .customers-scroll { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; scrollbar-width: none; }
@@ -38,26 +40,42 @@
     .gps-status { font-size: 12px; font-weight: 600; color: #374151; background: rgba(107,114,128,0.12); padding: 6px 10px; border-radius: 8px; }
     .gps-status.error { color: #b91c1c; background: rgba(239,68,68,0.14); }
     .bottom-controls { pointer-events: auto; display: flex; flex-direction: column; gap: 10px; }
-    .main-btn { width: 100%; border: none; border-radius: 14px; padding: 16px; font-size: 17px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
+    .main-btn { width: 100%; border: none; border-radius: 14px; padding: 15px; font-size: 16px; font-weight: 700; color: #fff; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,0.22); }
     .btn-green { background: #16a34a; }
     .btn-red { background: #dc2626; }
     .btn-orange { background: #f97316; }
+    .btn-blue { background: #2563eb; }
     .secondary-btn { width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; color: #111827; background: rgba(255,255,255,0.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); cursor: pointer; }
     .center-btn { align-self: flex-end; pointer-events: auto; margin-bottom: 10px; border: none; border-radius: 50%; width: 44px; height: 44px; background: rgba(255,255,255,0.94); box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 18px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 440px; max-height: 90dvh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 18px; box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-box { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-title { font-size: 18px; font-weight: 700; }
     .close-btn { background: none; border: none; color: #ea580c; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .input-row { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .input-row span { width: 24px; color: #6b7280; font-weight: 600; font-size: 14px; }
-    .input-row input { flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 10px; font-size: 16px; }
-    .del-btn { border: none; background: rgba(239,68,68,0.12); color: #dc2626; font-weight: 700; border-radius: 8px; width: 34px; height: 38px; cursor: pointer; font-size: 15px; }
+    .cust-card-edit { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+    .cust-card-top { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    .cust-card-top span { font-weight: 700; color: #6b7280; width: 22px; }
+    .field-in { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 15px; margin-bottom: 6px; background: #fff; }
+    .field-label { display: block; font-size: 12px; font-weight: 700; color: #4b5563; margin: 10px 0 4px; }
+    textarea.field-in { min-height: 95px; resize: vertical; font-family: inherit; }
+    .del-btn { border: none; background: rgba(239,68,68,0.12); color: #dc2626; font-weight: 700; border-radius: 8px; width: 34px; height: 36px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
     .add-cust-btn { width: 100%; border: 2px dashed #f97316; background: rgba(249,115,22,0.08); color: #ea580c; font-weight: 700; font-size: 15px; border-radius: 10px; padding: 11px; cursor: pointer; margin-top: 4px; }
     .preview-img { width: 100%; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); margin-bottom: 10px; display: block; }
-    .pdf-info-badge { background: #f3f4f6; color: #374151; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; margin-bottom: 12px; text-align: center; word-break: break-all; }
-    .hint-text { font-size: 12px; color: #6b7280; text-align: center; margin-top: 8px; }
+    .info-badge { background: #f3f4f6; color: #374151; font-size: 13px; font-weight: 600; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px; text-align: center; word-break: break-word; }
+    .info-badge.ok { background: #dcfce7; color: #166534; }
+    .info-badge.err { background: #fee2e2; color: #991b1b; }
+    .month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .nav-arrow { border: none; background: #f3f4f6; border-radius: 10px; padding: 8px 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .month-table-wrap { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-bottom: 10px; max-height: 220px; overflow-y: auto; }
+    table.log-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.log-tbl th { background: #f3f4f6; text-align: left; padding: 7px 6px; font-weight: 700; color: #374151; position: sticky; top: 0; }
+    table.log-tbl td { padding: 7px 6px; border-top: 1px solid #f3f4f6; vertical-align: middle; }
+    .sig-wrap { border: 1px solid #d1d5db; border-radius: 12px; background: #fff; overflow: hidden; margin-bottom: 8px; }
+    #sigCanvas { width: 100%; height: 130px; display: block; touch-action: none; }
+    .sig-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; color: #6b7280; }
+    .hint-text { font-size: 12px; color: #6b7280; line-height: 1.4; margin-top: 6px; }
+    .check-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
@@ -67,13 +85,17 @@
   <div class="overlay">
     <div class="card">
       <div class="header-row">
-        <div class="title-wrap"><span>❄️</span><span>Winterdienst-Tracker</span></div>
-        <div id="activeBadge" class="badge-active"><span class="dot-pulse"></span><span>Aktiv</span></div>
+        <div class="title-wrap"><span>❄️</span><span>Winterdienst</span></div>
+        <div class="top-actions">
+          <div id="activeBadge" class="badge-active"><span class="dot-pulse"></span><span>Aktiv</span></div>
+          <button class="pill-btn" onclick="openMonthModal()">📋 Monat</button>
+          <button class="pill-btn" onclick="openMailSettings()">⚙️ Mail</button>
+        </div>
       </div>
 
       <div class="section-label-row">
         <span>Kunde wählen</span>
-        <button class="edit-btn" onclick="openEditCustomers()">✏️ Namen ändern / +</button>
+        <button class="edit-btn" onclick="openEditCustomers()">✏️ Kunden / +</button>
       </div>
 
       <div id="customersContainer" class="customers-scroll"></div>
@@ -98,11 +120,11 @@
     </div>
   </div>
 
-  <!-- Modal: Kunden bearbeiten + Hinzufügen -->
+  <!-- Modal: Kunden bearbeiten -->
   <div id="editModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <div class="modal-title">Kunden bearbeiten</div>
+        <div class="modal-title">Kunden & E-Mails</div>
         <button class="close-btn" onclick="saveCustomers()">Fertig</button>
       </div>
       <div id="customerInputs"></div>
@@ -110,7 +132,30 @@
     </div>
   </div>
 
-  <!-- Modal: PDF Vorschau & Teilen -->
+  <!-- Modal: E-Mail-Einstellungen -->
+  <div id="mailModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">E-Mail & Vorlage</div>
+        <button class="close-btn" onclick="saveMailSettings()">Speichern</button>
+      </div>
+      <label class="field-label">Google Script Web-App-URL (für automatischen Versand)</label>
+      <input type="url" id="cfgScriptUrl" class="field-in" placeholder="https://script.google.com/macros/s/.../exec" />
+      <label class="field-label">Kopie an eigene E-Mail (optional)</label>
+      <input type="email" id="cfgCcEmail" class="field-in" placeholder="deine@email.de" />
+      <label class="field-label">Standard-Betreff</label>
+      <input type="text" id="cfgSubject" class="field-in" />
+      <label class="field-label">Standard-Mailtext</label>
+      <textarea id="cfgBody" class="field-in"></textarea>
+      <div class="hint-text">Platzhalter: <b>{KUNDE}</b>, <b>{DATUM}</b>, <b>{UHRZEIT}</b>, <b>{LEISTUNG}</b>, <b>{STRECKE}</b></div>
+      <label class="check-row">
+        <input type="checkbox" id="cfgAutoSend" style="width:18px;height:18px;" />
+        <span>Nach PDF-Erstellung sofort automatisch mailen</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Modal: PDF Vorschau & Versand -->
   <div id="proofModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
@@ -118,22 +163,103 @@
         <button class="close-btn" onclick="closeProofModal()">Fertig</button>
       </div>
       <img id="proofImg" class="preview-img" alt="Nachweis-Vorschau" />
-      <div id="pdfFileNameBadge" class="pdf-info-badge"></div>
-      <button class="main-btn btn-orange" onclick="shareProofPdf()">📤 PDF verschicken / sichern</button>
-      <div class="hint-text">Format: 10 × 10 cm PDF – direkt per WhatsApp, Mail oder „In Dateien sichern“ teilbar.</div>
+      <div id="pdfFileNameBadge" class="info-badge"></div>
+      <div id="mailStatusBadge" class="info-badge" style="display:none;"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btnManualMail" class="main-btn btn-blue" style="display:none;" onclick="sendCurrentPdfByEmail()">📧 Per E-Mail an Kunden senden</button>
+        <button class="main-btn btn-orange" onclick="shareProofPdf()">📤 Teilen / WhatsApp / Sichern</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Monatsübersicht + Nachtragen + Unterschrift -->
+  <div id="monthModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">Monatsübersicht</div>
+        <button class="close-btn" onclick="closeMonthModal()">Schließen</button>
+      </div>
+
+      <div class="month-nav">
+        <button class="nav-arrow" onclick="shiftMonth(-1)">◀</button>
+        <div id="monthTitle" style="font-weight:700;font-size:16px;">Monat</div>
+        <button class="nav-arrow" onclick="shiftMonth(1)">▶</button>
+      </div>
+
+      <select id="monthCustomerFilter" class="field-in" onchange="renderMonthTable()"></select>
+
+      <div class="month-table-wrap">
+        <table class="log-tbl">
+          <thead>
+            <tr>
+              <th>Datum</th>
+              <th>Uhrzeit</th>
+              <th>Kunde</th>
+              <th>Einsatzart</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="monthTableBody"></tbody>
+        </table>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div id="monthCountInfo" style="font-size:13px;font-weight:700;"></div>
+        <button class="edit-btn" onclick="toggleManualEntry()">＋ Einsatz nachtragen</button>
+      </div>
+
+      <div id="manualEntryBox" class="cust-card-edit" style="display:none;">
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Alten Einsatz nachtragen</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div>
+            <label class="field-label" style="margin-top:0;">Datum</label>
+            <input type="date" id="manDate" class="field-in" />
+          </div>
+          <div>
+            <label class="field-label" style="margin-top:0;">Uhrzeit</label>
+            <input type="time" id="manTime" class="field-in" value="06:00" />
+          </div>
+        </div>
+        <label class="field-label" style="margin-top:4px;">Kunde</label>
+        <select id="manCustomer" class="field-in"></select>
+        <label class="field-label" style="margin-top:4px;">Einsatzart</label>
+        <select id="manService" class="field-in">
+          <option value="Streuen">Streuen</option>
+          <option value="Schieben und Streuen">Schieben und Streuen</option>
+        </select>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+          <button type="button" class="secondary-btn" style="background:#e5e7eb;" onclick="toggleManualEntry(false)">Abbrechen</button>
+          <button type="button" class="main-btn btn-green" style="padding:10px;font-size:14px;box-shadow:none;" onclick="addManualEntry()">Speichern</button>
+        </div>
+      </div>
+
+      <div class="sig-wrap">
+        <canvas id="sigCanvas"></canvas>
+      </div>
+      <div class="sig-actions">
+        <span>✍️ Unterschrift Kunde</span>
+        <button class="edit-btn" onclick="clearSignature()">Unterschrift löschen</button>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button id="btnMonthMail" class="main-btn btn-blue" style="display:none;" onclick="exportMonthPdf(true)">📧 Monats-PDF an Kunden mailen</button>
+        <button class="main-btn btn-orange" onclick="exportMonthPdf(false)">📄 Monats-PDF erstellen / teilen</button>
+      </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = "winterdienst_kunden_flex_v1";
-    const OLD_KEY_7 = "winterdienst_kunden_7_v1";
-    const OLD_KEY_5 = "winterdienst_kunden_5_v1";
+    const K_CUSTOMERS = "winterdienst_kunden_v2";
+    const K_MAIL_CFG = "winterdienst_mail_cfg_v1";
+    const K_LOG = "winterdienst_log_v1";
 
     let customers = loadCustomers();
     let editingCustomers = [];
+    let mailCfg = loadMailCfg();
+    let tourLog = loadLog();
+
     let selectedCustomerIndex = 0;
     let selectedService = "Streuen";
-
     let isTracking = false;
     let watchId = null;
     let wakeLock = null;
@@ -142,8 +268,15 @@
     let lastAccurateCoord = null;
     let totalDistanceMeters = 0;
     let endTime = null;
+
     let generatedPdfBlob = null;
     let generatedPdfName = "Nachweis.pdf";
+    let currentMailPayload = null;
+
+    let activeMonthDate = new Date();
+    let sigInitialized = false;
+    let isDrawingSig = false;
+    let hasSignature = false;
 
     const map = L.map("map", { zoomControl: false }).setView([51.1657, 10.4515], 6);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
@@ -152,16 +285,10 @@
     }).addTo(map);
 
     const routeLine = L.polyline([], {
-      color: "#f97316",
-      weight: 4,
-      opacity: 0.95,
-      lineCap: "round",
-      lineJoin: "round"
+      color: "#f97316", weight: 4, opacity: 0.95, lineCap: "round", lineJoin: "round"
     }).addTo(map);
 
-    let userMarker = null;
-    let startMarker = null;
-    let endMarker = null;
+    let userMarker = null, startMarker = null, endMarker = null;
 
     renderCustomers();
     updateStatsUI();
@@ -183,24 +310,49 @@
 
     function loadCustomers() {
       try {
-        const savedFlex = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (Array.isArray(savedFlex) && savedFlex.length > 0) return savedFlex;
+        const v2 = JSON.parse(localStorage.getItem(K_CUSTOMERS));
+        if (Array.isArray(v2) && v2.length > 0) return v2;
 
-        const saved7 = JSON.parse(localStorage.getItem(OLD_KEY_7));
-        if (Array.isArray(saved7) && saved7.length >= 6) {
-          const six = saved7.slice(0, 6);
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(six));
-          return six;
-        }
+        const oldFlex = JSON.parse(localStorage.getItem("winterdienst_kunden_flex_v1"));
+        const old7 = JSON.parse(localStorage.getItem("winterdienst_kunden_7_v1"));
+        const old5 = JSON.parse(localStorage.getItem("winterdienst_kunden_5_v1"));
+        const names = (Array.isArray(oldFlex) && oldFlex.length) ? oldFlex :
+                      (Array.isArray(old7) && old7.length) ? old7.slice(0, 6) :
+                      (Array.isArray(old5) && old5.length) ? [...old5, "Kunde 6"] :
+                      ["Kunde 1", "Kunde 2", "Kunde 3", "Kunde 4", "Kunde 5", "Kunde 6"];
 
-        const saved5 = JSON.parse(localStorage.getItem(OLD_KEY_5));
-        if (Array.isArray(saved5) && saved5.length === 5) {
-          const six = [...saved5, "Kunde 6"];
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(six));
-          return six;
-        }
+        const migrated = names.map((n) => ({ name: n, email1: "", email2: "", customBody: "" }));
+        localStorage.setItem(K_CUSTOMERS, JSON.stringify(migrated));
+        return migrated;
       } catch (e) {}
-      return ["Kunde 1", "Kunde 2", "Kunde 3", "Kunde 4", "Kunde 5", "Kunde 6"];
+      return [1, 2, 3, 4, 5, 6].map((i) => ({ name: `Kunde ${i}`, email1: "", email2: "", customBody: "" }));
+    }
+
+    function loadMailCfg() {
+      const def = {
+        scriptUrl: "",
+        ccEmail: "",
+        subjectTpl: "Winterdienst-Nachweis: {KUNDE} ({DATUM})",
+        bodyTpl: "Guten Tag,\n\nanbei erhalten Sie den aktuellen Winterdienst-Nachweis für {KUNDE} vom {DATUM} ({UHRZEIT}).\nDurchgeführte Leistung: {LEISTUNG}\n\nMit freundlichen Grüßen",
+        autoSend: true
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(K_MAIL_CFG));
+        if (saved && typeof saved === "object") return { ...def, ...saved };
+      } catch (e) {}
+      return def;
+    }
+
+    function loadLog() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(K_LOG));
+        if (Array.isArray(saved)) return saved;
+      } catch (e) {}
+      return [];
+    }
+
+    function saveLog() {
+      localStorage.setItem(K_LOG, JSON.stringify(tourLog));
     }
 
     function renderCustomers() {
@@ -208,14 +360,11 @@
       container.innerHTML = "";
       if (selectedCustomerIndex >= customers.length) selectedCustomerIndex = 0;
 
-      customers.forEach((name, idx) => {
+      customers.forEach((c, idx) => {
         const btn = document.createElement("button");
         btn.className = "customer-btn" + (idx === selectedCustomerIndex ? " active" : "");
-        btn.textContent = name;
-        btn.onclick = () => {
-          selectedCustomerIndex = idx;
-          renderCustomers();
-        };
+        btn.textContent = c.name;
+        btn.onclick = () => { selectedCustomerIndex = idx; renderCustomers(); };
         container.appendChild(btn);
       });
     }
@@ -234,37 +383,48 @@
     }
 
     function openEditCustomers() {
-      editingCustomers = [...customers];
+      editingCustomers = customers.map((c) => ({ ...c }));
       renderEditRows();
       document.getElementById("editModal").classList.add("open");
     }
 
     function syncEditingInputs() {
       for (let i = 0; i < editingCustomers.length; i++) {
-        const input = document.getElementById(`custIn_${i}`);
-        if (input) editingCustomers[i] = input.value;
+        const n = document.getElementById(`cName_${i}`);
+        const e1 = document.getElementById(`cMail1_${i}`);
+        const e2 = document.getElementById(`cMail2_${i}`);
+        const cb = document.getElementById(`cBody_${i}`);
+        if (n) editingCustomers[i].name = n.value;
+        if (e1) editingCustomers[i].email1 = e1.value;
+        if (e2) editingCustomers[i].email2 = e2.value;
+        if (cb) editingCustomers[i].customBody = cb.value;
       }
     }
 
     function renderEditRows() {
       const box = document.getElementById("customerInputs");
       box.innerHTML = "";
-      editingCustomers.forEach((name, idx) => {
-        const row = document.createElement("div");
-        row.className = "input-row";
-        const canDelete = editingCustomers.length > 1;
-        row.innerHTML = `
-          <span>${idx + 1}.</span>
-          <input type="text" id="custIn_${idx}" value="${escapeHtml(name)}" placeholder="Kundenname ${idx + 1}" />
-          ${canDelete ? `<button type="button" class="del-btn" onclick="removeCustomerRow(${idx})">✕</button>` : ""}
+      editingCustomers.forEach((c, idx) => {
+        const div = document.createElement("div");
+        div.className = "cust-card-edit";
+        const canDel = editingCustomers.length > 1;
+        div.innerHTML = `
+          <div class="cust-card-top">
+            <span>${idx + 1}.</span>
+            <input type="text" id="cName_${idx}" class="field-in" style="margin:0;" value="${escapeHtml(c.name)}" placeholder="Kundenname" />
+            ${canDel ? `<button type="button" class="del-btn" onclick="removeCustomerRow(${idx})">✕</button>` : ""}
+          </div>
+          <input type="email" id="cMail1_${idx}" class="field-in" value="${escapeHtml(c.email1 || "")}" placeholder="E-Mail 1 (optional)" />
+          <input type="email" id="cMail2_${idx}" class="field-in" value="${escapeHtml(c.email2 || "")}" placeholder="E-Mail 2 (optional)" />
+          <textarea id="cBody_${idx}" class="field-in" style="min-height:60px;margin-bottom:0;" placeholder="Eigener Mail-Text für diesen Kunden (leer = Standard-Text)">${escapeHtml(c.customBody || "")}</textarea>
         `;
-        box.appendChild(row);
+        box.appendChild(div);
       });
     }
 
     function addCustomerRow() {
       syncEditingInputs();
-      editingCustomers.push(`Kunde ${editingCustomers.length + 1}`);
+      editingCustomers.push({ name: `Kunde ${editingCustomers.length + 1}`, email1: "", email2: "", customBody: "" });
       renderEditRows();
     }
 
@@ -277,24 +437,55 @@
 
     function saveCustomers() {
       syncEditingInputs();
-      customers = editingCustomers.map((val, idx) => val.trim() || `Kunde ${idx + 1}`);
+      customers = editingCustomers.map((c, idx) => ({
+        name: c.name.trim() || `Kunde ${idx + 1}`,
+        email1: (c.email1 || "").trim(),
+        email2: (c.email2 || "").trim(),
+        customBody: (c.customBody || "").trim()
+      }));
       if (selectedCustomerIndex >= customers.length) selectedCustomerIndex = customers.length - 1;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(customers));
+      localStorage.setItem(K_CUSTOMERS, JSON.stringify(customers));
       renderCustomers();
       document.getElementById("editModal").classList.remove("open");
     }
 
+    function openMailSettings() {
+      document.getElementById("cfgScriptUrl").value = mailCfg.scriptUrl || "";
+      document.getElementById("cfgCcEmail").value = mailCfg.ccEmail || "";
+      document.getElementById("cfgSubject").value = mailCfg.subjectTpl || "";
+      document.getElementById("cfgBody").value = mailCfg.bodyTpl || "";
+      document.getElementById("cfgAutoSend").checked = mailCfg.autoSend !== false;
+      document.getElementById("mailModal").classList.add("open");
+    }
+
+    function saveMailSettings() {
+      mailCfg = {
+        scriptUrl: document.getElementById("cfgScriptUrl").value.trim(),
+        ccEmail: document.getElementById("cfgCcEmail").value.trim(),
+        subjectTpl: document.getElementById("cfgSubject").value.trim() || "Winterdienst-Nachweis: {KUNDE} ({DATUM})",
+        bodyTpl: document.getElementById("cfgBody").value,
+        autoSend: document.getElementById("cfgAutoSend").checked
+      };
+      localStorage.setItem(K_MAIL_CFG, JSON.stringify(mailCfg));
+      document.getElementById("mailModal").classList.remove("open");
+    }
+
+    function applyPlaceholders(tpl, vars) {
+      return (tpl || "")
+        .replace(/\{KUNDE\}/gi, vars.kunde || "")
+        .replace(/\{DATUM\}/gi, vars.datum || "")
+        .replace(/\{UHRZEIT\}/gi, vars.uhrzeit || "")
+        .replace(/\{LEISTUNG\}/gi, vars.leistung || "")
+        .replace(/\{STRECKE\}/gi, vars.strecke || "");
+    }
+
     function locateOnce() {
-      if (!navigator.geolocation) {
-        setGpsStatus("❌ Browser unterstützt kein GPS", true);
-        return;
-      }
+      if (!navigator.geolocation) { setGpsStatus("❌ Browser unterstützt kein GPS", true); return; }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const { latitude, longitude, accuracy } = pos.coords;
-          updateUserMarker(latitude, longitude);
-          map.setView([latitude, longitude], 17);
-          setGpsStatus(`📍 Standort gefunden (±${Math.round(accuracy)} m)`);
+          updateUserMarker(pos.coords.latitude, pos.coords.longitude);
+          map.setView([pos.coords.latitude, pos.coords.longitude], 17);
+          setGpsStatus(`📍 Standort gefunden (±${Math.round(pos.coords.accuracy)} m)`);
         },
         (err) => handleGpsError(err),
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
@@ -302,17 +493,14 @@
     }
 
     function centerOnUser() {
-      if (userMarker) {
-        map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17));
-      } else {
-        locateOnce();
-      }
+      if (userMarker) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17));
+      else locateOnce();
     }
 
     function updateUserMarker(lat, lon) {
       if (!userMarker) {
         userMarker = L.circleMarker([lat, lon], {
-          radius: 8, fillColor: "#2563eb", color: "#ffffff", weight: 3, fillOpacity: 1
+          radius: 8, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1
         }).addTo(map);
       } else {
         userMarker.setLatLng([lat, lon]);
@@ -320,9 +508,7 @@
     }
 
     async function requestWakeLock() {
-      try {
-        if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen");
-      } catch (e) {}
+      try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
     }
 
     function releaseWakeLock() {
@@ -330,10 +516,7 @@
     }
 
     function startTracking() {
-      if (!navigator.geolocation) {
-        alert("Dieser Browser unterstützt kein GPS.");
-        return;
-      }
+      if (!navigator.geolocation) { alert("Dieser Browser unterstützt kein GPS."); return; }
       coordinates = [];
       firstPointAccuracy = null;
       lastAccurateCoord = null;
@@ -358,16 +541,12 @@
         (pos) => {
           if (!isTracking) return;
           const { latitude, longitude, accuracy } = pos.coords;
-          const accRounded = Math.round(accuracy);
-
+          const accR = Math.round(accuracy);
           updateUserMarker(latitude, longitude);
           map.panTo([latitude, longitude]);
 
-          const maxAllowedAcc = coordinates.length === 0 ? 250 : 85;
-          if (accuracy > maxAllowedAcc) {
-            setGpsStatus(`🟡 Schwaches GPS (±${accRounded} m) • ${coordinates.length} Punkte`);
-            return;
-          }
+          const maxAcc = coordinates.length === 0 ? 250 : 85;
+          if (accuracy > maxAcc) { setGpsStatus(`🟡 Schwaches GPS (±${accR} m) • ${coordinates.length} Pkt.`); return; }
 
           if (coordinates.length === 1 && firstPointAccuracy > 50 && accuracy <= 35) {
             coordinates[0] = { lat: latitude, lon: longitude };
@@ -375,15 +554,14 @@
             lastAccurateCoord = { lat: latitude, lon: longitude };
             routeLine.setLatLngs([[latitude, longitude]]);
             if (startMarker) startMarker.setLatLng([latitude, longitude]);
-            setGpsStatus(`🟢 GPS aktiv (±${accRounded} m) • 1 Punkt`);
+            setGpsStatus(`🟢 GPS aktiv (±${accR} m) • 1 Pkt.`);
             return;
           }
 
           if (coordinates.length > 0) {
             const prev = coordinates[coordinates.length - 1];
-            const dist = haversineMeters(prev.lat, prev.lon, latitude, longitude);
-            if (dist < 3) {
-              setGpsStatus(`🟢 GPS aktiv (±${accRounded} m) • ${coordinates.length} Punkte`);
+            if (haversineMeters(prev.lat, prev.lon, latitude, longitude) < 3) {
+              setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`);
               return;
             }
             if (accuracy <= 65 && lastAccurateCoord) {
@@ -394,17 +572,16 @@
           }
 
           if (accuracy <= 65) lastAccurateCoord = { lat: latitude, lon: longitude };
-
           coordinates.push({ lat: latitude, lon: longitude });
           routeLine.addLatLng([latitude, longitude]);
 
           if (coordinates.length === 1) {
             startMarker = L.circleMarker([latitude, longitude], {
-              radius: 8, fillColor: "#16a34a", color: "#ffffff", weight: 2.5, fillOpacity: 1
+              radius: 8, fillColor: "#16a34a", color: "#fff", weight: 2.5, fillOpacity: 1
             }).addTo(map).bindTooltip("Start");
           }
 
-          setGpsStatus(`🟢 GPS aktiv (±${accRounded} m) • ${coordinates.length} Punkte`);
+          setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`);
           updateStatsUI();
         },
         (err) => handleGpsError(err),
@@ -413,46 +590,48 @@
     }
 
     function handleGpsError(err) {
-      if (err.code === 1) {
-        setGpsStatus("❌ GPS blockiert: iPhone-Einstellungen → Datenschutz → Ortungsdienste → Safari-Websites prüfen", true);
-      } else if (err.code === 2) {
-        setGpsStatus("⚠️ Kein GPS-Empfang verfügbar (bitte im Freien testen)", true);
-      } else {
-        setGpsStatus("⏳ GPS-Suche läuft...", false);
-      }
+      if (err.code === 1) setGpsStatus("❌ GPS blockiert: iPhone Ortungsdienste → Safari-Websites prüfen", true);
+      else if (err.code === 2) setGpsStatus("⚠️ Kein GPS-Empfang verfügbar", true);
+      else setGpsStatus("⏳ GPS-Suche läuft...", false);
     }
 
     function stopTracking() {
       isTracking = false;
       endTime = new Date();
-      if (watchId !== null) {
-        navigator.geolocation.clearWatch(watchId);
-        watchId = null;
-      }
+      if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
       releaseWakeLock();
 
       if (coordinates.length > 1) {
         const last = coordinates[coordinates.length - 1];
         endMarker = L.circleMarker([last.lat, last.lon], {
-          radius: 8, fillColor: "#dc2626", color: "#ffffff", weight: 2.5, fillOpacity: 1
+          radius: 8, fillColor: "#dc2626", color: "#fff", weight: 2.5, fillOpacity: 1
         }).addTo(map).bindTooltip("Ende");
       }
 
+      const cust = customers[selectedCustomerIndex] || { name: "Kunde" };
+      tourLog.push({
+        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
+        sortTs: endTime.getTime(),
+        monthKey: `${endTime.getFullYear()}-${String(endTime.getMonth() + 1).padStart(2, "0")}`,
+        dateStr: formatDate(endTime),
+        timeStr: formatTime(endTime),
+        customer: cust.name,
+        service: selectedService
+      });
+      saveLog();
+
       document.getElementById("activeBadge").classList.remove("show");
-      setGpsStatus(`✅ Einsatz beendet • ${coordinates.length} Punkte aufgezeichnet`);
+      setGpsStatus(`✅ Einsatz beendet & im Monat gespeichert (${coordinates.length} Pkt.)`);
       updateStatsUI();
       renderBottomControls();
     }
 
     function resetTour() {
-      if (!confirm("Aktuell aufgezeichnete Route verwerfen und neue Tour starten?")) return;
+      if (!confirm("Aktuelle Kartenansicht zurücksetzen für neue Tour? (Der Einsatz bleibt in der Monatsübersicht gespeichert.)")) return;
       isTracking = false;
       if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-      coordinates = [];
-      firstPointAccuracy = null;
-      lastAccurateCoord = null;
-      totalDistanceMeters = 0;
-      endTime = null;
+      coordinates = []; firstPointAccuracy = null; lastAccurateCoord = null;
+      totalDistanceMeters = 0; endTime = null;
       routeLine.setLatLngs([]);
       if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
       if (endMarker) { map.removeLayer(endMarker); endMarker = null; }
@@ -473,8 +652,12 @@
       if (isTracking) {
         box.innerHTML = `<button class="main-btn btn-red" onclick="stopTracking()">⏹ Einsatz beenden</button>`;
       } else if (endTime !== null) {
+        const cust = customers[selectedCustomerIndex] || {};
+        const hasMail = Boolean((cust.email1 || "").trim() || (cust.email2 || "").trim());
+        const canAuto = hasMail && Boolean((mailCfg.scriptUrl || "").trim()) && mailCfg.autoSend !== false;
+        const label = canAuto ? "📧 Nachweis-PDF erstellen & mailen" : "📄 Nachweis-PDF erstellen";
         box.innerHTML = `
-          <button id="btnProof" class="main-btn btn-orange" onclick="createProof()">📄 Nachweis-PDF erstellen</button>
+          <button id="btnProof" class="main-btn btn-orange" onclick="createProof()">${label}</button>
           <button class="secondary-btn" onclick="resetTour()">Neue Tour beginnen</button>
         `;
       } else {
@@ -482,26 +665,17 @@
       }
     }
 
-    // Quadratischer 1200x1200 Export -> 10 x 10 cm PDF
     async function createProof() {
-      if (coordinates.length === 0) {
-        alert("Es wurden noch keine GPS-Punkte aufgezeichnet.");
-        return;
-      }
+      if (coordinates.length === 0) { alert("Es wurden noch keine GPS-Punkte aufgezeichnet."); return; }
 
       const btn = document.getElementById("btnProof");
       btn.disabled = true;
       btn.textContent = "⏳ PDF wird erstellt...";
 
       try {
-        const totalW = 1200;
-        const mapW = 1200;
-        const mapH = 880;
-        const footerH = 320; // 880 + 320 = 1200 (1:1 für 10 x 10 cm PDF)
-
+        const totalW = 1200, mapW = 1200, mapH = 880, footerH = 320;
         const canvas = document.createElement("canvas");
-        canvas.width = totalW;
-        canvas.height = mapH + footerH;
+        canvas.width = totalW; canvas.height = mapH + footerH;
         const ctx = canvas.getContext("2d");
 
         let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
@@ -516,142 +690,507 @@
         const pBotRight = latLonToNorm(minLat, maxLon);
         const spanX = Math.max(0, pBotRight.x - pTopLeft.x);
         const spanY = Math.max(0, pBotRight.y - pTopLeft.y);
-
         const centerLat = (minLat + maxLat) / 2;
-        const metersPerFullWorld = 40075017 * Math.cos((centerLat * Math.PI) / 180);
-        const minNormSpan = 150 / metersPerFullWorld;
+        const metersWorld = 40075017 * Math.cos((centerLat * Math.PI) / 180);
+        const minNorm = 150 / metersWorld;
 
-        const reqNormWidth = Math.max(spanX / 0.80, minNormSpan);
-        const reqNormHeight = Math.max(spanY / 0.80, minNormSpan * (mapH / mapW));
-        const zoomX = Math.log2(mapW / (256 * reqNormWidth));
-        const zoomY = Math.log2(mapH / (256 * reqNormHeight));
-
-        const exactZoom = Math.min(18.8, Math.max(5, Math.min(zoomX, zoomY)));
+        const reqW = Math.max(spanX / 0.80, minNorm);
+        const reqH = Math.max(spanY / 0.80, minNorm * (mapH / mapW));
+        const exactZoom = Math.min(18.8, Math.max(5, Math.min(Math.log2(mapW / (256 * reqW)), Math.log2(mapH / (256 * reqH)))));
         const tileZoom = Math.min(18, Math.max(5, Math.ceil(exactZoom)));
-        const tileSizePx = 256 * Math.pow(2, exactZoom - tileZoom);
+        const tileSize = 256 * Math.pow(2, exactZoom - tileZoom);
         const nTiles = Math.pow(2, tileZoom);
 
-        const centerNormX = (pTopLeft.x + pBotRight.x) / 2;
-        const centerNormY = (pTopLeft.y + pBotRight.y) / 2;
-        const originX = centerNormX * nTiles * tileSizePx - mapW / 2;
-        const originY = centerNormY * nTiles * tileSizePx - mapH / 2;
+        const originX = ((pTopLeft.x + pBotRight.x) / 2) * nTiles * tileSize - mapW / 2;
+        const originY = ((pTopLeft.y + pBotRight.y) / 2) * nTiles * tileSize - mapH / 2;
 
         ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, mapW, mapH);
-        ctx.clip();
-        ctx.fillStyle = "#e5e7eb";
-        ctx.fillRect(0, 0, mapW, mapH);
+        ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip();
+        ctx.fillStyle = "#e5e7eb"; ctx.fillRect(0, 0, mapW, mapH);
 
-        const startTX = Math.floor(originX / tileSizePx);
-        const endTX = Math.floor((originX + mapW - 1) / tileSizePx);
-        const startTY = Math.floor(originY / tileSizePx);
-        const endTY = Math.floor((originY + mapH - 1) / tileSizePx);
-
-        const tileJobs = [];
-        for (let tx = startTX; tx <= endTX; tx++) {
-          for (let ty = startTY; ty <= endTY; ty++) {
+        const sTX = Math.floor(originX / tileSize), eTX = Math.floor((originX + mapW - 1) / tileSize);
+        const sTY = Math.floor(originY / tileSize), eTY = Math.floor((originY + mapH - 1) / tileSize);
+        const jobs = [];
+        for (let tx = sTX; tx <= eTX; tx++) {
+          for (let ty = sTY; ty <= eTY; ty++) {
             if (ty < 0 || ty >= nTiles) continue;
-            const wrappedX = ((tx % nTiles) + nTiles) % nTiles;
-            const drawX = tx * tileSizePx - originX;
-            const drawY = ty * tileSizePx - originY;
-            tileJobs.push(
-              loadTileWithFallback(tileZoom, wrappedX, ty).then((img) => {
-                if (img) ctx.drawImage(img, drawX, drawY, tileSizePx + 0.8, tileSizePx + 0.8);
-              })
-            );
+            const wx = ((tx % nTiles) + nTiles) % nTiles;
+            const dx = tx * tileSize - originX, dy = ty * tileSize - originY;
+            jobs.push(loadTileWithFallback(tileZoom, wx, ty).then((img) => { if (img) ctx.drawImage(img, dx, dy, tileSize + 0.8, tileSize + 0.8); }));
           }
         }
-        await Promise.all(tileJobs);
+        await Promise.all(jobs);
 
-        // Dünnere, saubere Routenlinie
         if (coordinates.length >= 2) {
           const pts = coordinates.map((c) => {
             const n = latLonToNorm(c.lat, c.lon);
-            return { x: n.x * nTiles * tileSizePx - originX, y: n.y * nTiles * tileSizePx - originY };
+            return { x: n.x * nTiles * tileSize - originX, y: n.y * nTiles * tileSize - originY };
           });
-
-          ctx.lineCap = "round";
-          ctx.lineJoin = "round";
-
-          ctx.beginPath();
-          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-          ctx.strokeStyle = "#ffffff";
-          ctx.lineWidth = 7;
-          ctx.stroke();
-
-          ctx.beginPath();
-          pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-          ctx.strokeStyle = "#f97316";
-          ctx.lineWidth = 4;
-          ctx.stroke();
+          ctx.lineCap = "round"; ctx.lineJoin = "round";
+          ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = "#fff"; ctx.lineWidth = 7; ctx.stroke();
+          ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
+          ctx.strokeStyle = "#f97316"; ctx.lineWidth = 4; ctx.stroke();
         }
 
-        const firstN = latLonToNorm(coordinates[0].lat, coordinates[0].lon);
-        drawPin(ctx, firstN.x * nTiles * tileSizePx - originX, firstN.y * nTiles * tileSizePx - originY, "#16a34a", "S");
-
+        const fN = latLonToNorm(coordinates[0].lat, coordinates[0].lon);
+        drawPin(ctx, fN.x * nTiles * tileSize - originX, fN.y * nTiles * tileSize - originY, "#16a34a", "S");
         if (coordinates.length > 1) {
-          const lastC = coordinates[coordinates.length - 1];
-          const lastN = latLonToNorm(lastC.lat, lastC.lon);
-          drawPin(ctx, lastN.x * nTiles * tileSizePx - originX, lastN.y * nTiles * tileSizePx - originY, "#dc2626", "E");
+          const lC = coordinates[coordinates.length - 1];
+          const lN = latLonToNorm(lC.lat, lC.lon);
+          drawPin(ctx, lN.x * nTiles * tileSize - originX, lN.y * nTiles * tileSize - originY, "#dc2626", "E");
         }
         ctx.restore();
 
-        // Info-Banner unten (320px hoch)
-        ctx.fillStyle = "#171c26";
-        ctx.fillRect(0, mapH, totalW, footerH);
-        ctx.fillStyle = "#f97316";
-        ctx.fillRect(0, mapH, totalW, 8);
+        ctx.fillStyle = "#171c26"; ctx.fillRect(0, mapH, totalW, footerH);
+        ctx.fillStyle = "#f97316"; ctx.fillRect(0, mapH, totalW, 8);
 
-        const padX = 50;
-        let y = mapH + 58;
-
-        ctx.fillStyle = "#f97316";
-        ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("WINTERDIENST-NACHWEIS", padX, y);
-        y += 56;
-
-        const customerName = customers[selectedCustomerIndex] || "Kunde";
+        const cust = customers[selectedCustomerIndex] || { name: "Kunde", email1: "", email2: "", customBody: "" };
         const dateStr = formatDate(endTime);
         const endStr = formatTime(endTime);
         const distStr = (totalDistanceMeters / 1000).toFixed(2).replace(".", ",") + " km";
 
-        drawField(ctx, "Kunde:", customerName, padX, y, 165);
-        y += 52;
-        drawField(ctx, "Leistung:", selectedService, padX, y, 165);
-        y += 52;
+        const padX = 50;
+        let y = mapH + 58;
+        ctx.fillStyle = "#f97316";
+        ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("WINTERDIENST-NACHWEIS", padX, y);
+        y += 56;
+        drawField(ctx, "Kunde:", cust.name, padX, y, 165); y += 52;
+        drawField(ctx, "Leistung:", selectedService, padX, y, 165); y += 52;
         drawField(ctx, "Datum:", dateStr, padX, y, 165);
-        drawField(ctx, "Enduhrzeit:", endStr, 600, y, 175);
-        y += 52;
+        drawField(ctx, "Enduhrzeit:", endStr, 600, y, 175); y += 52;
         drawField(ctx, "Strecke:", distStr, padX, y, 165);
 
-        // JPEG erzeugen -> Vorschau + 10x10cm PDF bauen
-        const jpegBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+        const jpegBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.92));
         const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
 
-        generatedPdfBlob = buildPdf10x10cm(jpegBytes, totalW, mapH + footerH);
-        const safeCustomer = customerName.replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_") || "Kunde";
-        generatedPdfName = `${safeCustomer}_${dateStr}.pdf`;
+        generatedPdfBlob = buildPdfFromJpegPages([{ bytes: jpegBytes, w: totalW, h: mapH + footerH }], "283.46", "283.46");
+        const safeCust = cust.name.replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_") || "Kunde";
+        generatedPdfName = `${safeCust}_${dateStr}.pdf`;
+
+        const recipients = [cust.email1, cust.email2].map((s) => (s || "").trim()).filter(Boolean);
+        const vars = { kunde: cust.name, datum: dateStr, uhrzeit: endStr, leistung: selectedService, strecke: distStr };
+        const bodySource = (cust.customBody && cust.customBody.trim()) ? cust.customBody : mailCfg.bodyTpl;
+
+        currentMailPayload = {
+          to: recipients,
+          cc: mailCfg.ccEmail || "",
+          subject: applyPlaceholders(mailCfg.subjectTpl, vars),
+          body: applyPlaceholders(bodySource, vars),
+          fileName: generatedPdfName,
+          pdfBlob: generatedPdfBlob
+        };
 
         document.getElementById("proofImg").src = URL.createObjectURL(jpegBlob);
         document.getElementById("pdfFileNameBadge").textContent = `📄 ${generatedPdfName}`;
+
+        const mailBadge = document.getElementById("mailStatusBadge");
+        const btnManual = document.getElementById("btnManualMail");
+        mailBadge.style.display = "none";
+        btnManual.style.display = "none";
+
         document.getElementById("proofModal").classList.add("open");
+
+        if (recipients.length > 0 && mailCfg.scriptUrl) {
+          if (mailCfg.autoSend !== false) {
+            await sendCurrentPdfByEmail();
+          } else {
+            btnManual.style.display = "block";
+            btnManual.textContent = `📧 Mail senden (${recipients.join(", ")})`;
+          }
+        }
       } catch (e) {
         alert("Fehler beim Erstellen des PDFs: " + e.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "📄 Nachweis-PDF erstellen";
+        renderBottomControls();
       }
     }
 
-    // Erzeugt echtes PDF (10 x 10 cm = 283.46 x 283.46 pt) ohne externe Abhängigkeiten
-    function buildPdf10x10cm(jpegBytes, imgWidth, imgHeight) {
-      const pt = "283.46";
+    async function sendCurrentPdfByEmail() {
+      if (!currentMailPayload || currentMailPayload.to.length === 0 || !mailCfg.scriptUrl) return;
+      const badge = document.getElementById("mailStatusBadge");
+      const btnManual = document.getElementById("btnManualMail");
+      badge.style.display = "block";
+      badge.className = "info-badge";
+      badge.textContent = `⏳ Sende E-Mail an ${currentMailPayload.to.join(", ")}...`;
+      btnManual.disabled = true;
+
+      try {
+        const res = await postPdfToScript(currentMailPayload);
+        if (res.ok) {
+          badge.className = "info-badge ok";
+          badge.textContent = `✅ E-Mail gesendet an: ${currentMailPayload.to.join(", ")}`;
+          btnManual.style.display = "none";
+        } else {
+          throw new Error(res.error || "Unbekannter Fehler");
+        }
+      } catch (err) {
+        badge.className = "info-badge err";
+        badge.textContent = `❌ E-Mail-Fehler: ${err.message}`;
+        btnManual.style.display = "block";
+        btnManual.disabled = false;
+      }
+    }
+
+    async function postPdfToScript(payload) {
+      const pdfBytes = new Uint8Array(await payload.pdfBlob.arrayBuffer());
+      const body = JSON.stringify({
+        to: payload.to,
+        cc: payload.cc,
+        subject: payload.subject,
+        body: payload.body,
+        fileName: payload.fileName,
+        pdfBase64: uint8ToBase64(pdfBytes)
+      });
+
+      const resp = await fetch(mailCfg.scriptUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body,
+        redirect: "follow"
+      });
+      const text = await resp.text();
+      return JSON.parse(text);
+    }
+
+    async function shareProofPdf() {
+      if (!generatedPdfBlob) return;
+      await shareOrDownloadBlob(generatedPdfBlob, generatedPdfName);
+    }
+
+    function closeProofModal() {
+      document.getElementById("proofModal").classList.remove("open");
+    }
+
+    // --- Monatsübersicht, Nachtragen & Unterschrift ---
+    function openMonthModal() {
+      activeMonthDate = new Date();
+      toggleManualEntry(false);
+      renderMonthModal();
+      document.getElementById("monthModal").classList.add("open");
+      requestAnimationFrame(() => initSignaturePad());
+    }
+
+    function closeMonthModal() {
+      document.getElementById("monthModal").classList.remove("open");
+    }
+
+    function shiftMonth(delta) {
+      activeMonthDate = new Date(activeMonthDate.getFullYear(), activeMonthDate.getMonth() + delta, 1);
+      toggleManualEntry(false);
+      renderMonthModal();
+    }
+
+    function getActiveMonthKey() {
+      return `${activeMonthDate.getFullYear()}-${String(activeMonthDate.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function renderMonthModal() {
+      const monthNames = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+      document.getElementById("monthTitle").textContent = `${monthNames[activeMonthDate.getMonth()]} ${activeMonthDate.getFullYear()}`;
+
+      const select = document.getElementById("monthCustomerFilter");
+      const prevVal = select.value;
+      const monthKey = getActiveMonthKey();
+      const monthEntries = tourLog.filter((e) => e.monthKey === monthKey);
+
+      const nameSet = new Set(customers.map((c) => c.name));
+      monthEntries.forEach((e) => nameSet.add(e.customer));
+
+      select.innerHTML = `<option value="__ALL__">Alle Kunden anzeigen</option>`;
+      nameSet.forEach((name) => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        select.appendChild(opt);
+      });
+      if (prevVal && [...nameSet, "__ALL__"].includes(prevVal)) select.value = prevVal;
+
+      renderMonthTable();
+    }
+
+    function renderMonthTable() {
+      const monthKey = getActiveMonthKey();
+      const filterCust = document.getElementById("monthCustomerFilter").value;
+      const entries = tourLog
+        .filter((e) => e.monthKey === monthKey && (filterCust === "__ALL__" || e.customer === filterCust))
+        .sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+
+      const tbody = document.getElementById("monthTableBody");
+      tbody.innerHTML = "";
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:16px;">Keine Einsätze in diesem Monat.</td></tr>`;
+      } else {
+        entries.forEach((e) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${escapeHtml(e.dateStr)}</td>
+            <td>${escapeHtml(e.timeStr)}</td>
+            <td><b>${escapeHtml(e.customer)}</b></td>
+            <td>${escapeHtml(e.service)}</td>
+            <td><button class="edit-btn" style="color:#dc2626;" onclick="deleteLogEntry(${e.id})">✕</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById("monthCountInfo").textContent = `Gesamt: ${entries.length} Einsatz${entries.length === 1 ? "" : "e"}`;
+
+      const btnMail = document.getElementById("btnMonthMail");
+      const custObj = customers.find((c) => c.name === filterCust);
+      const hasMail = custObj && ((custObj.email1 || "").trim() || (custObj.email2 || "").trim());
+      btnMail.style.display = (filterCust !== "__ALL__" && hasMail && mailCfg.scriptUrl) ? "block" : "none";
+    }
+
+    function toggleManualEntry(force) {
+      const box = document.getElementById("manualEntryBox");
+      const show = typeof force === "boolean" ? force : box.style.display === "none";
+      if (show) {
+        const y = activeMonthDate.getFullYear();
+        const m = String(activeMonthDate.getMonth() + 1).padStart(2, "0");
+        const today = new Date();
+        const d = (today.getFullYear() === y && today.getMonth() === activeMonthDate.getMonth())
+          ? String(today.getDate()).padStart(2, "0") : "01";
+        document.getElementById("manDate").value = `${y}-${m}-${d}`;
+        if (!document.getElementById("manTime").value) document.getElementById("manTime").value = "06:00";
+
+        const sel = document.getElementById("manCustomer");
+        sel.innerHTML = "";
+        customers.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.name;
+          opt.textContent = c.name;
+          sel.appendChild(opt);
+        });
+        const currentFilter = document.getElementById("monthCustomerFilter").value;
+        if (currentFilter !== "__ALL__" && customers.some((c) => c.name === currentFilter)) {
+          sel.value = currentFilter;
+        }
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    function addManualEntry() {
+      const dateVal = document.getElementById("manDate").value;
+      const timeVal = document.getElementById("manTime").value || "06:00";
+      const custVal = document.getElementById("manCustomer").value;
+      const servVal = document.getElementById("manService").value;
+      if (!dateVal || !custVal) {
+        alert("Bitte Datum und Kunde auswählen.");
+        return;
+      }
+      const [yyyy, mm, dd] = dateVal.split("-");
+      const dt = new Date(`${dateVal}T${timeVal}:00`);
+      tourLog.push({
+        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
+        sortTs: isNaN(dt.getTime()) ? Date.now() : dt.getTime(),
+        monthKey: `${yyyy}-${mm}`,
+        dateStr: `${dd}.${mm}.${yyyy}`,
+        timeStr: `${timeVal} Uhr`,
+        customer: custVal,
+        service: servVal
+      });
+      saveLog();
+      activeMonthDate = new Date(Number(yyyy), Number(mm) - 1, 1);
+      toggleManualEntry(false);
+      renderMonthModal();
+    }
+
+    function deleteLogEntry(id) {
+      if (!confirm("Diesen Eintrag aus der Monatsübersicht löschen?")) return;
+      tourLog = tourLog.filter((e) => e.id !== id);
+      saveLog();
+      renderMonthTable();
+    }
+
+    function initSignaturePad() {
+      const canvas = document.getElementById("sigCanvas");
+      if (sigInitialized) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+
+      canvas.width = Math.round(rect.width * 2);
+      canvas.height = Math.round(rect.height * 2);
+      const ctx = canvas.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#111827";
+
+      const getPos = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+      };
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        isDrawingSig = true;
+        hasSignature = true;
+        canvas.setPointerCapture(ev.pointerId);
+        const p = getPos(ev);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      canvas.addEventListener("pointermove", (ev) => {
+        if (!isDrawingSig) return;
+        const p = getPos(ev);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      });
+      const stopDraw = () => { isDrawingSig = false; };
+      canvas.addEventListener("pointerup", stopDraw);
+      canvas.addEventListener("pointercancel", stopDraw);
+      sigInitialized = true;
+    }
+
+    function clearSignature() {
+      const canvas = document.getElementById("sigCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
+      hasSignature = false;
+    }
+
+    async function exportMonthPdf(sendByEmail) {
+      const monthKey = getActiveMonthKey();
+      const filterCust = document.getElementById("monthCustomerFilter").value;
+      const entries = tourLog
+        .filter((e) => e.monthKey === monthKey && (filterCust === "__ALL__" || e.customer === filterCust))
+        .sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+
+      if (entries.length === 0) {
+        alert("Für diesen Monat gibt es keine Einträge zum Exportieren.");
+        return;
+      }
+
+      const monthTitle = document.getElementById("monthTitle").textContent;
+      const pageW = 1240, pageH = 1754;
+      const pages = [];
+
+      let rowIdx = 0;
+      let pageNum = 1;
+      let sigDrawn = false;
+
+      while (rowIdx < entries.length || !sigDrawn) {
+        const c = document.createElement("canvas");
+        c.width = pageW; c.height = pageH;
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, pageW, pageH);
+
+        ctx.fillStyle = "#f97316";
+        ctx.fillRect(0, 0, pageW, 14);
+        ctx.fillStyle = "#111827";
+        ctx.font = "bold 38px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText("WINTERDIENST – MONATSÜBERSICHT", 70, 88);
+
+        ctx.fillStyle = "#4b5563";
+        ctx.font = "600 24px -apple-system, BlinkMacSystemFont, sans-serif";
+        const custLabel = filterCust === "__ALL__" ? "Alle Kunden" : filterCust;
+        ctx.fillText(`Monat: ${monthTitle}   |   Kunde: ${custLabel}   |   Einsätze: ${entries.length}`, 70, 132);
+
+        let y = 185;
+        if (rowIdx < entries.length) {
+          ctx.fillStyle = "#171c26";
+          ctx.fillRect(70, y, pageW - 140, 48);
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "bold 22px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText("Datum", 90, y + 32);
+          ctx.fillText("Uhrzeit", 270, y + 32);
+          ctx.fillText("Kunde", 450, y + 32);
+          ctx.fillText("Einsatzart", 830, y + 32);
+          y += 48;
+
+          while (rowIdx < entries.length && y < 1410) {
+            const e = entries[rowIdx];
+            ctx.fillStyle = rowIdx % 2 === 0 ? "#f8fafc" : "#ffffff";
+            ctx.fillRect(70, y, pageW - 140, 46);
+            ctx.fillStyle = "#111827";
+            ctx.font = "500 21px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText(e.dateStr, 90, y + 30);
+            ctx.fillText(e.timeStr, 270, y + 30);
+            ctx.fillText(e.customer.slice(0, 26), 450, y + 30);
+            ctx.fillText(e.service, 830, y + 30);
+            y += 46;
+            rowIdx++;
+          }
+        }
+
+        if (rowIdx >= entries.length && y <= 1460) {
+          const sigY = Math.max(y + 90, 1430);
+          ctx.strokeStyle = "#374151";
+          ctx.lineWidth = 2;
+
+          ctx.beginPath(); ctx.moveTo(70, sigY + 110); ctx.lineTo(420, sigY + 110); ctx.stroke();
+          ctx.fillStyle = "#374151";
+          ctx.font = "600 21px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillText(`Datum: ${formatDate(new Date())}`, 70, sigY + 145);
+
+          if (hasSignature) {
+            const sigCanvas = document.getElementById("sigCanvas");
+            ctx.drawImage(sigCanvas, 650, sigY - 25, 480, 130);
+          }
+          ctx.beginPath(); ctx.moveTo(650, sigY + 110); ctx.lineTo(1170, sigY + 110); ctx.stroke();
+          ctx.fillText("Unterschrift Kunde", 650, sigY + 145);
+          sigDrawn = true;
+        }
+
+        ctx.fillStyle = "#9ca3af";
+        ctx.font = "500 18px -apple-system, BlinkMacSystemFont, sans-serif";
+        ctx.fillText(`Seite ${pageNum}`, pageW - 140, pageH - 40);
+        pageNum++;
+
+        const jBlob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.90));
+        pages.push({ bytes: new Uint8Array(await jBlob.arrayBuffer()), w: pageW, h: pageH });
+      }
+
+      const pdfBlob = buildPdfFromJpegPages(pages, "595.28", "841.89");
+      const safeCust = (filterCust === "__ALL__" ? "Alle_Kunden" : filterCust).replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_");
+      const fileName = `Monatsuebersicht_${safeCust}_${monthKey}.pdf`;
+
+      if (sendByEmail) {
+        const custObj = customers.find((c) => c.name === filterCust);
+        const recipients = custObj ? [custObj.email1, custObj.email2].map((s) => (s || "").trim()).filter(Boolean) : [];
+        if (recipients.length === 0 || !mailCfg.scriptUrl) {
+          alert("Keine E-Mail-Adresse oder Google-Script-URL hinterlegt.");
+          return;
+        }
+        const btn = document.getElementById("btnMonthMail");
+        btn.disabled = true;
+        btn.textContent = "⏳ Sende Monats-PDF...";
+        try {
+          const res = await postPdfToScript({
+            to: recipients,
+            cc: mailCfg.ccEmail || "",
+            subject: `Winterdienst-Monatsübersicht ${monthTitle} – ${filterCust}`,
+            body: `Guten Tag,\n\nanbei erhalten Sie die Winterdienst-Monatsübersicht für ${monthTitle} (${entries.length} Einsätze).\n\nMit freundlichen Grüßen`,
+            fileName,
+            pdfBlob
+          });
+          if (res.ok) alert(`✅ Monatsübersicht per E-Mail gesendet an:\n${recipients.join(", ")}`);
+          else throw new Error(res.error || "Fehler");
+        } catch (err) {
+          alert("❌ Fehler beim E-Mail-Versand: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "📧 Monats-PDF an Kunden mailen";
+        }
+      } else {
+        await shareOrDownloadBlob(pdfBlob, fileName);
+      }
+    }
+
+    function buildPdfFromJpegPages(pages, ptW, ptH) {
       const enc = new TextEncoder();
       const parts = [];
       const offsets = [0];
       let byteLen = 0;
-
       function pushBytes(u8) { parts.push(u8); byteLen += u8.length; }
       function pushStr(s) { pushBytes(enc.encode(s)); }
 
@@ -660,29 +1199,44 @@
       offsets.push(byteLen);
       pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
 
+      const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
       offsets.push(byteLen);
-      pushStr("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>\nendobj\n`);
 
-      offsets.push(byteLen);
-      pushStr(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pt} ${pt}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+      pages.forEach((p, i) => {
+        const pObj = 3 + i * 3, imObj = 4 + i * 3, cObj = 5 + i * 3;
+        offsets.push(byteLen);
+        pushStr(`${pObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${imObj} 0 R >> >> /Contents ${cObj} 0 R >>\nendobj\n`);
 
-      offsets.push(byteLen);
-      pushStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgWidth} /Height ${imgHeight} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpegBytes.length} >>\nstream\n`);
-      pushBytes(jpegBytes);
-      pushStr("\nendstream\nendobj\n");
+        offsets.push(byteLen);
+        pushStr(`${imObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`);
+        pushBytes(p.bytes);
+        pushStr("\nendstream\nendobj\n");
 
-      const content = `q ${pt} 0 0 ${pt} 0 0 cm /Im0 Do Q`;
-      offsets.push(byteLen);
-      pushStr(`5 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+        const content = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q`;
+        offsets.push(byteLen);
+        pushStr(`${cObj} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+      });
 
+      const totalObjs = 3 + pages.length * 3;
       const xrefPos = byteLen;
-      pushStr("xref\n0 6\n0000000000 65535 f \n");
-      for (let i = 1; i <= 5; i++) {
+      pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+      for (let i = 1; i < totalObjs; i++) {
         pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
       }
-      pushStr(`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
-
+      pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
       return new Blob(parts, { type: "application/pdf" });
+    }
+
+    async function shareOrDownloadBlob(blob, fileName) {
+      const file = new File([blob], fileName, { type: "application/pdf" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: fileName }); return; }
+        catch (err) { if (err.name === "AbortError") return; }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = fileName; a.click();
     }
 
     function drawField(ctx, label, value, x, y, valueOffset) {
@@ -696,9 +1250,9 @@
 
     function drawPin(ctx, x, y, color, text) {
       ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
       ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
-      ctx.fillStyle = "#ffffff";
+      ctx.fillStyle = "#fff";
       ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif";
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.fillText(text, x, y + 1);
@@ -706,9 +1260,9 @@
     }
 
     function loadTileWithFallback(z, x, y) {
-      const osmUrl = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-      const arcgisUrl = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`;
-      return loadImageCORS(osmUrl).catch(() => loadImageCORS(arcgisUrl)).catch(() => null);
+      return loadImageCORS(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`)
+        .catch(() => loadImageCORS(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`))
+        .catch(() => null);
     }
 
     function loadImageCORS(url) {
@@ -721,28 +1275,11 @@
       });
     }
 
-    async function shareProofPdf() {
-      if (!generatedPdfBlob) return;
-      const file = new File([generatedPdfBlob], generatedPdfName, { type: "application/pdf" });
-
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: generatedPdfName });
-          return;
-        } catch (err) {
-          if (err.name === "AbortError") return;
-        }
-      }
-
-      const url = URL.createObjectURL(generatedPdfBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = generatedPdfName;
-      a.click();
-    }
-
-    function closeProofModal() {
-      document.getElementById("proofModal").classList.remove("open");
+    function uint8ToBase64(u8) {
+      let bin = "";
+      const chunk = 0x8000;
+      for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
+      return btoa(bin);
     }
 
     function latLonToNorm(lat, lon) {
@@ -753,10 +1290,8 @@
     }
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000;
-      const toRad = (d) => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1);
-      const dLon = toRad(lon2 - lon1);
+      const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
@@ -770,7 +1305,7 @@
     }
 
     function escapeHtml(str) {
-      return str.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
   </script>
 </body>
