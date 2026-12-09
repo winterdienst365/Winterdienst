@@ -7,10 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Winterdienst" />
   <title>Winterdienst-Tracker</title>
-
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; }
     html, body { margin: 0; padding: 0; width: 100%; height: 100dvh; overflow: hidden; background: #0f172a; color: #111827; }
@@ -49,7 +47,7 @@
     .center-btn { align-self: flex-end; pointer-events: auto; margin-bottom: 10px; border: none; border-radius: 50%; width: 44px; height: 44px; background: rgba(255,255,255,0.94); box-shadow: 0 4px 12px rgba(0,0,0,0.2); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.55); display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: 100%; max-width: 520px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
+    .modal-box { width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto; background: #fff; border-radius: 18px; padding: 16px; box-shadow: 0 12px 36px rgba(0,0,0,0.35); }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-title { font-size: 18px; font-weight: 700; }
     .close-btn { background: none; border: none; color: #ea580c; font-size: 16px; font-weight: 700; cursor: pointer; }
@@ -58,7 +56,8 @@
     .cust-card-top span { font-weight: 700; color: #6b7280; width: 22px; }
     .field-in { width: 100%; padding: 9px 11px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 15px; margin-bottom: 6px; background: #fff; }
     .field-label { display: block; font-size: 12px; font-weight: 700; color: #4b5563; margin: 10px 0 4px; }
-    textarea.field-in { min-height: 95px; resize: vertical; font-family: inherit; }
+    .mini-label { display: block; font-size: 11px; font-weight: 600; color: #6b7280; margin-bottom: 3px; }
+    textarea.field-in { min-height: 90px; resize: vertical; font-family: inherit; }
     .del-btn { border: none; background: rgba(239,68,68,0.12); color: #dc2626; font-weight: 700; border-radius: 8px; width: 34px; height: 36px; cursor: pointer; font-size: 15px; flex-shrink: 0; }
     .add-cust-btn { width: 100%; border: 2px dashed #f97316; background: rgba(249,115,22,0.08); color: #ea580c; font-weight: 700; font-size: 15px; border-radius: 10px; padding: 11px; cursor: pointer; margin-top: 4px; }
     .preview-img { width: 100%; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.15); margin-bottom: 10px; display: block; }
@@ -68,20 +67,19 @@
     .month-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
     .nav-arrow { border: none; background: #f3f4f6; border-radius: 10px; padding: 8px 14px; font-size: 16px; font-weight: 700; cursor: pointer; }
     .month-table-wrap { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; margin-bottom: 10px; max-height: 220px; overflow-y: auto; }
-    table.log-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-    table.log-tbl th { background: #f3f4f6; text-align: left; padding: 7px 6px; font-weight: 700; color: #374151; position: sticky; top: 0; }
-    table.log-tbl td { padding: 7px 6px; border-top: 1px solid #f3f4f6; vertical-align: middle; }
-    .sig-wrap { border: 1px solid #d1d5db; border-radius: 12px; background: #fff; overflow: hidden; margin-bottom: 8px; }
-    #sigCanvas { width: 100%; height: 130px; display: block; touch-action: none; }
-    .sig-actions { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 12px; color: #6b7280; }
+    table.log-tbl { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    table.log-tbl th { background: #f3f4f6; text-align: left; padding: 7px 5px; font-weight: 700; color: #374151; position: sticky; top: 0; }
+    table.log-tbl td { padding: 7px 5px; border-top: 1px solid #f3f4f6; vertical-align: middle; }
+    .rev-box { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: 13px; }
+    .rev-title { font-size: 11px; font-weight: 700; color: #9a3412; text-transform: uppercase; margin-bottom: 5px; }
+    .rev-row { display: flex; justify-content: space-between; align-items: center; padding: 2px 0; }
+    .rev-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #fdba74; margin-top: 6px; padding-top: 7px; font-size: 15px; font-weight: 800; color: #c2410c; }
     .hint-text { font-size: 12px; color: #6b7280; line-height: 1.4; margin-top: 6px; }
     .check-row { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; margin-top: 10px; }
   </style>
 </head>
 <body>
-
   <div id="map"></div>
-
   <div class="overlay">
     <div class="card">
       <div class="header-row">
@@ -92,53 +90,40 @@
           <button class="pill-btn" onclick="openMailSettings()">⚙️ Mail</button>
         </div>
       </div>
-
       <div class="section-label-row">
         <span>Kunde wählen</span>
         <button class="edit-btn" onclick="openEditCustomers()">✏️ Kunden / +</button>
       </div>
-
       <div id="customersContainer" class="customers-scroll"></div>
-
       <div class="service-row">
         <button id="btnStreuen" class="service-btn active" onclick="selectService('Streuen')">✓ Streuen</button>
         <button id="btnSchieben" class="service-btn" onclick="selectService('Schieben und Streuen')">○ Schieben und Streuen</button>
       </div>
-
       <div class="stats-row">
         <div><div class="stat-label">Datum</div><div id="statDate" class="stat-value">--.--.----</div></div>
         <div><div class="stat-label">Enduhrzeit</div><div id="statEndTime" class="stat-value">—</div></div>
         <div><div class="stat-label">Strecke</div><div id="statDistance" class="stat-value">0,00 km</div></div>
       </div>
-
       <div id="gpsStatus" class="gps-status">📍 Bereit – tippe auf „Einsatz starten“</div>
     </div>
-
-    <div style="display: flex; flex-direction: column;">
+    <div style="display:flex;flex-direction:column;">
       <button class="center-btn" title="Standort zentrieren" onclick="centerOnUser()">🎯</button>
       <div id="bottomControls" class="bottom-controls"></div>
     </div>
   </div>
 
-  <!-- Modal: Kunden bearbeiten -->
   <div id="editModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">Kunden & E-Mails</div>
-        <button class="close-btn" onclick="saveCustomers()">Fertig</button>
-      </div>
+      <div class="modal-header"><div class="modal-title">Kunden, Preise &amp; E-Mails</div><button class="close-btn" onclick="saveCustomers()">Fertig</button></div>
+      <div class="hint-text" style="margin:0 0 10px;">Preise werden nur intern in deiner Monatsübersicht berechnet (erscheinen nicht auf den Kunden-PDFs).</div>
       <div id="customerInputs"></div>
       <button class="add-cust-btn" onclick="addCustomerRow()">＋ Weiteren Kunden hinzufügen</button>
     </div>
   </div>
 
-  <!-- Modal: E-Mail-Einstellungen -->
   <div id="mailModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">E-Mail & Vorlage</div>
-        <button class="close-btn" onclick="saveMailSettings()">Speichern</button>
-      </div>
+      <div class="modal-header"><div class="modal-title">E-Mail &amp; Vorlage</div><button class="close-btn" onclick="saveMailSettings()">Speichern</button></div>
       <label class="field-label">Google Script Web-App-URL (für automatischen Versand)</label>
       <input type="url" id="cfgScriptUrl" class="field-in" placeholder="https://script.google.com/macros/s/.../exec" />
       <label class="field-label">Kopie an eigene E-Mail (optional)</label>
@@ -148,20 +133,13 @@
       <label class="field-label">Standard-Mailtext</label>
       <textarea id="cfgBody" class="field-in"></textarea>
       <div class="hint-text">Platzhalter: <b>{KUNDE}</b>, <b>{DATUM}</b>, <b>{UHRZEIT}</b>, <b>{LEISTUNG}</b>, <b>{STRECKE}</b></div>
-      <label class="check-row">
-        <input type="checkbox" id="cfgAutoSend" style="width:18px;height:18px;" />
-        <span>Nach PDF-Erstellung sofort automatisch mailen</span>
-      </label>
+      <label class="check-row"><input type="checkbox" id="cfgAutoSend" style="width:18px;height:18px;" /><span>Nach PDF-Erstellung sofort automatisch mailen</span></label>
     </div>
   </div>
 
-  <!-- Modal: PDF Vorschau & Versand -->
   <div id="proofModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">PDF-Nachweis (10 × 10 cm)</div>
-        <button class="close-btn" onclick="closeProofModal()">Fertig</button>
-      </div>
+      <div class="modal-header"><div class="modal-title">PDF-Nachweis (10 × 10 cm)</div><button class="close-btn" onclick="closeProofModal()">Fertig</button></div>
       <img id="proofImg" class="preview-img" alt="Nachweis-Vorschau" />
       <div id="pdfFileNameBadge" class="info-badge"></div>
       <div id="mailStatusBadge" class="info-badge" style="display:none;"></div>
@@ -172,135 +150,64 @@
     </div>
   </div>
 
-  <!-- Modal: Monatsübersicht + Nachtragen + Unterschrift -->
   <div id="monthModal" class="modal-backdrop">
     <div class="modal-box">
-      <div class="modal-header">
-        <div class="modal-title">Monatsübersicht</div>
-        <button class="close-btn" onclick="closeMonthModal()">Schließen</button>
-      </div>
-
+      <div class="modal-header"><div class="modal-title">Monatsübersicht</div><button class="close-btn" onclick="closeMonthModal()">Schließen</button></div>
       <div class="month-nav">
         <button class="nav-arrow" onclick="shiftMonth(-1)">◀</button>
         <div id="monthTitle" style="font-weight:700;font-size:16px;">Monat</div>
         <button class="nav-arrow" onclick="shiftMonth(1)">▶</button>
       </div>
-
       <select id="monthCustomerFilter" class="field-in" onchange="renderMonthTable()"></select>
-
       <div class="month-table-wrap">
         <table class="log-tbl">
-          <thead>
-            <tr>
-              <th>Datum</th>
-              <th>Uhrzeit</th>
-              <th>Kunde</th>
-              <th>Einsatzart</th>
-              <th></th>
-            </tr>
-          </thead>
+          <thead><tr><th>Datum</th><th>Zeit</th><th>Kunde</th><th>Einsatzart</th><th style="text-align:right;">Preis</th><th></th></tr></thead>
           <tbody id="monthTableBody"></tbody>
         </table>
       </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div id="monthCountInfo" style="font-size:13px;font-weight:700;"></div>
         <button class="edit-btn" onclick="toggleManualEntry()">＋ Einsatz nachtragen</button>
       </div>
-
       <div id="manualEntryBox" class="cust-card-edit" style="display:none;">
         <div style="font-weight:700;font-size:13px;margin-bottom:8px;">Alten Einsatz nachtragen</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <div>
-            <label class="field-label" style="margin-top:0;">Datum</label>
-            <input type="date" id="manDate" class="field-in" />
-          </div>
-          <div>
-            <label class="field-label" style="margin-top:0;">Uhrzeit</label>
-            <input type="time" id="manTime" class="field-in" value="06:00" />
-          </div>
+          <div><label class="field-label" style="margin-top:0;">Datum</label><input type="date" id="manDate" class="field-in" /></div>
+          <div><label class="field-label" style="margin-top:0;">Uhrzeit</label><input type="time" id="manTime" class="field-in" value="06:00" /></div>
         </div>
-        <label class="field-label" style="margin-top:4px;">Kunde</label>
-        <select id="manCustomer" class="field-in"></select>
+        <label class="field-label" style="margin-top:4px;">Kunde</label><select id="manCustomer" class="field-in"></select>
         <label class="field-label" style="margin-top:4px;">Einsatzart</label>
-        <select id="manService" class="field-in">
-          <option value="Streuen">Streuen</option>
-          <option value="Schieben und Streuen">Schieben und Streuen</option>
-        </select>
+        <select id="manService" class="field-in"><option value="Streuen">Streuen</option><option value="Schieben und Streuen">Schieben und Streuen</option></select>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
           <button type="button" class="secondary-btn" style="background:#e5e7eb;" onclick="toggleManualEntry(false)">Abbrechen</button>
           <button type="button" class="main-btn btn-green" style="padding:10px;font-size:14px;box-shadow:none;" onclick="addManualEntry()">Speichern</button>
         </div>
       </div>
-
-      <div class="sig-wrap">
-        <canvas id="sigCanvas"></canvas>
-      </div>
-      <div class="sig-actions">
-        <span>✍️ Unterschrift Kunde</span>
-        <button class="edit-btn" onclick="clearSignature()">Unterschrift löschen</button>
-      </div>
-
+      <div id="monthRevenueBox" class="rev-box"></div>
+      <div class="hint-text" style="margin-bottom:10px;text-align:center;">Die Kunden-PDF enthält nur die Einsätze (ohne Preise), das Unterschriftsfeld und die Routenbilder.</div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button id="btnMonthMail" class="main-btn btn-blue" style="display:none;" onclick="exportMonthPdf(true)">📧 Monats-PDF an Kunden mailen</button>
-        <button class="main-btn btn-orange" onclick="exportMonthPdf(false)">📄 Monats-PDF erstellen / teilen</button>
+        <button id="btnMonthExport" class="main-btn btn-orange" onclick="exportMonthPdf(false)">📄 Monats-PDF erstellen / teilen</button>
       </div>
     </div>
   </div>
 
   <script>
-    const K_CUSTOMERS = "winterdienst_kunden_v2";
-    const K_MAIL_CFG = "winterdienst_mail_cfg_v1";
-    const K_LOG = "winterdienst_log_v1";
+    const K_CUSTOMERS = "winterdienst_kunden_v2", K_MAIL_CFG = "winterdienst_mail_cfg_v1", K_LOG = "winterdienst_log_v1";
+    const IDB_NAME = "winterdienst_thumbs_db", IDB_STORE = "thumbs";
 
-    let customers = loadCustomers();
-    let editingCustomers = [];
-    let mailCfg = loadMailCfg();
-    let tourLog = loadLog();
-
-    let selectedCustomerIndex = 0;
-    let selectedService = "Streuen";
-    let isTracking = false;
-    let watchId = null;
-    let wakeLock = null;
-    let coordinates = [];
-    let firstPointAccuracy = null;
-    let lastAccurateCoord = null;
-    let totalDistanceMeters = 0;
-    let endTime = null;
-
-    let generatedPdfBlob = null;
-    let generatedPdfName = "Nachweis.pdf";
-    let currentMailPayload = null;
-
-    let activeMonthDate = new Date();
-    let sigInitialized = false;
-    let isDrawingSig = false;
-    let hasSignature = false;
+    let customers = loadCustomers(), editingCustomers = [], mailCfg = loadMailCfg(), tourLog = loadLog();
+    let selectedCustomerIndex = 0, selectedService = "Streuen", isTracking = false, watchId = null, wakeLock = null;
+    let coordinates = [], firstPointAccuracy = null, lastAccurateCoord = null, totalDistanceMeters = 0, endTime = null, lastLoggedEntryId = null;
+    let generatedPdfBlob = null, generatedPdfName = "Nachweis.pdf", currentMailPayload = null, activeMonthDate = new Date();
 
     const map = L.map("map", { zoomControl: false }).setView([51.1657, 10.4515], 6);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: "© OpenStreetMap"
-    }).addTo(map);
-
-    const routeLine = L.polyline([], {
-      color: "#f97316", weight: 4, opacity: 0.95, lineCap: "round", lineJoin: "round"
-    }).addTo(map);
-
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "© OpenStreetMap" }).addTo(map);
+    const routeLine = L.polyline([], { color: "#f97316", weight: 4, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
     let userMarker = null, startMarker = null, endMarker = null;
 
-    renderCustomers();
-    updateStatsUI();
-    renderBottomControls();
-    locateOnce();
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && isTracking) {
-        requestWakeLock();
-        startGpsWatcher();
-      }
-    });
+    renderCustomers(); updateStatsUI(); renderBottomControls(); locateOnce();
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && isTracking) { requestWakeLock(); startGpsWatcher(); } });
 
     function setGpsStatus(text, isError = false) {
       const el = document.getElementById("gpsStatus");
@@ -308,140 +215,144 @@
       el.className = isError ? "gps-status error" : "gps-status";
     }
 
+    function parseEuro(val) {
+      if (val === null || val === undefined || val === "") return 0;
+      const n = parseFloat(String(val).replace(",", ".").replace(/[^\d.]/g, ""));
+      return isNaN(n) || n < 0 ? 0 : n;
+    }
+    function formatEuro(num) {
+      return Number(num || 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+    }
+    function getEntryPrice(entry) {
+      const c = customers.find((x) => x.name === entry.customer);
+      if (!c) return 0;
+      return entry.service === "Streuen" ? parseEuro(c.priceStreuen) : parseEuro(c.priceSchieben);
+    }
+
+    function openThumbDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject(new Error("No IDB"));
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE, { keyPath: "id" }); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveProofThumb(id, dataUrl) {
+      if (!id || !dataUrl) return;
+      try {
+        const db = await openThumbDB();
+        await new Promise((res, rej) => { const tx = db.transaction(IDB_STORE, "readwrite"); tx.objectStore(IDB_STORE).put({ id, dataUrl }); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      } catch (e) {}
+    }
+    async function getProofThumbMap(ids) {
+      const m = {};
+      if (!ids || !ids.length) return m;
+      try {
+        const db = await openThumbDB();
+        await Promise.all(ids.map((id) => new Promise((res) => {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => { if (req.result && req.result.dataUrl) m[id] = req.result.dataUrl; res(); };
+          req.onerror = () => res();
+        })));
+      } catch (e) {}
+      return m;
+    }
+    async function deleteProofThumb(id) {
+      try { const db = await openThumbDB(); db.transaction(IDB_STORE, "readwrite").objectStore(IDB_STORE).delete(id); } catch (e) {}
+    }
+    function makeThumbDataUrl(src) {
+      const tc = document.createElement("canvas"); tc.width = 540; tc.height = 540;
+      tc.getContext("2d").drawImage(src, 0, 0, 540, 540);
+      return tc.toDataURL("image/jpeg", 0.78);
+    }
+
     function loadCustomers() {
       try {
         const v2 = JSON.parse(localStorage.getItem(K_CUSTOMERS));
-        if (Array.isArray(v2) && v2.length > 0) return v2;
-
+        if (Array.isArray(v2) && v2.length > 0) {
+          return v2.map((c) => ({ name: c.name || "Kunde", email1: c.email1 || "", email2: c.email2 || "", customBody: c.customBody || "", priceStreuen: c.priceStreuen || "", priceSchieben: c.priceSchieben || "" }));
+        }
         const oldFlex = JSON.parse(localStorage.getItem("winterdienst_kunden_flex_v1"));
         const old7 = JSON.parse(localStorage.getItem("winterdienst_kunden_7_v1"));
         const old5 = JSON.parse(localStorage.getItem("winterdienst_kunden_5_v1"));
-        const names = (Array.isArray(oldFlex) && oldFlex.length) ? oldFlex :
-                      (Array.isArray(old7) && old7.length) ? old7.slice(0, 6) :
-                      (Array.isArray(old5) && old5.length) ? [...old5, "Kunde 6"] :
-                      ["Kunde 1", "Kunde 2", "Kunde 3", "Kunde 4", "Kunde 5", "Kunde 6"];
-
-        const migrated = names.map((n) => ({ name: n, email1: "", email2: "", customBody: "" }));
-        localStorage.setItem(K_CUSTOMERS, JSON.stringify(migrated));
-        return migrated;
+        const names = (Array.isArray(oldFlex) && oldFlex.length) ? oldFlex : (Array.isArray(old7) && old7.length) ? old7.slice(0, 6) : (Array.isArray(old5) && old5.length) ? [...old5, "Kunde 6"] : ["Kunde 1","Kunde 2","Kunde 3","Kunde 4","Kunde 5","Kunde 6"];
+        const mig = names.map((n) => ({ name: n, email1: "", email2: "", customBody: "", priceStreuen: "", priceSchieben: "" }));
+        localStorage.setItem(K_CUSTOMERS, JSON.stringify(mig));
+        return mig;
       } catch (e) {}
-      return [1, 2, 3, 4, 5, 6].map((i) => ({ name: `Kunde ${i}`, email1: "", email2: "", customBody: "" }));
+      return [1,2,3,4,5,6].map((i) => ({ name: `Kunde ${i}`, email1: "", email2: "", customBody: "", priceStreuen: "", priceSchieben: "" }));
     }
-
     function loadMailCfg() {
-      const def = {
-        scriptUrl: "",
-        ccEmail: "",
-        subjectTpl: "Winterdienst-Nachweis: {KUNDE} ({DATUM})",
-        bodyTpl: "Guten Tag,\n\nanbei erhalten Sie den aktuellen Winterdienst-Nachweis für {KUNDE} vom {DATUM} ({UHRZEIT}).\nDurchgeführte Leistung: {LEISTUNG}\n\nMit freundlichen Grüßen",
-        autoSend: true
-      };
-      try {
-        const saved = JSON.parse(localStorage.getItem(K_MAIL_CFG));
-        if (saved && typeof saved === "object") return { ...def, ...saved };
-      } catch (e) {}
+      const def = { scriptUrl: "", ccEmail: "", subjectTpl: "Winterdienst-Nachweis: {KUNDE} ({DATUM})", bodyTpl: "Guten Tag,\n\nanbei erhalten Sie den aktuellen Winterdienst-Nachweis für {KUNDE} vom {DATUM} ({UHRZEIT}).\nDurchgeführte Leistung: {LEISTUNG}\n\nMit freundlichen Grüßen", autoSend: true };
+      try { const s = JSON.parse(localStorage.getItem(K_MAIL_CFG)); if (s && typeof s === "object") return { ...def, ...s }; } catch (e) {}
       return def;
     }
-
-    function loadLog() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(K_LOG));
-        if (Array.isArray(saved)) return saved;
-      } catch (e) {}
-      return [];
-    }
-
-    function saveLog() {
-      localStorage.setItem(K_LOG, JSON.stringify(tourLog));
-    }
+    function loadLog() { try { const s = JSON.parse(localStorage.getItem(K_LOG)); if (Array.isArray(s)) return s; } catch (e) {} return []; }
+    function saveLog() { localStorage.setItem(K_LOG, JSON.stringify(tourLog)); }
 
     function renderCustomers() {
-      const container = document.getElementById("customersContainer");
-      container.innerHTML = "";
+      const box = document.getElementById("customersContainer");
+      box.innerHTML = "";
       if (selectedCustomerIndex >= customers.length) selectedCustomerIndex = 0;
-
       customers.forEach((c, idx) => {
         const btn = document.createElement("button");
         btn.className = "customer-btn" + (idx === selectedCustomerIndex ? " active" : "");
         btn.textContent = c.name;
         btn.onclick = () => { selectedCustomerIndex = idx; renderCustomers(); };
-        container.appendChild(btn);
+        box.appendChild(btn);
       });
     }
-
     function selectService(service) {
       selectedService = service;
-      const b1 = document.getElementById("btnStreuen");
-      const b2 = document.getElementById("btnSchieben");
-      if (service === "Streuen") {
-        b1.classList.add("active"); b1.textContent = "✓ Streuen";
-        b2.classList.remove("active"); b2.textContent = "○ Schieben und Streuen";
-      } else {
-        b2.classList.add("active"); b2.textContent = "✓ Schieben und Streuen";
-        b1.classList.remove("active"); b1.textContent = "○ Streuen";
-      }
+      const b1 = document.getElementById("btnStreuen"), b2 = document.getElementById("btnSchieben");
+      if (service === "Streuen") { b1.classList.add("active"); b1.textContent = "✓ Streuen"; b2.classList.remove("active"); b2.textContent = "○ Schieben und Streuen"; }
+      else { b2.classList.add("active"); b2.textContent = "✓ Schieben und Streuen"; b1.classList.remove("active"); b1.textContent = "○ Streuen"; }
     }
 
-    function openEditCustomers() {
-      editingCustomers = customers.map((c) => ({ ...c }));
-      renderEditRows();
-      document.getElementById("editModal").classList.add("open");
-    }
-
+    function openEditCustomers() { editingCustomers = customers.map((c) => ({ ...c })); renderEditRows(); document.getElementById("editModal").classList.add("open"); }
     function syncEditingInputs() {
       for (let i = 0; i < editingCustomers.length; i++) {
-        const n = document.getElementById(`cName_${i}`);
-        const e1 = document.getElementById(`cMail1_${i}`);
-        const e2 = document.getElementById(`cMail2_${i}`);
-        const cb = document.getElementById(`cBody_${i}`);
-        if (n) editingCustomers[i].name = n.value;
-        if (e1) editingCustomers[i].email1 = e1.value;
-        if (e2) editingCustomers[i].email2 = e2.value;
-        if (cb) editingCustomers[i].customBody = cb.value;
+        const g = (id) => document.getElementById(id);
+        if (g(`cName_${i}`)) editingCustomers[i].name = g(`cName_${i}`).value;
+        if (g(`cPrice1_${i}`)) editingCustomers[i].priceStreuen = g(`cPrice1_${i}`).value;
+        if (g(`cPrice2_${i}`)) editingCustomers[i].priceSchieben = g(`cPrice2_${i}`).value;
+        if (g(`cMail1_${i}`)) editingCustomers[i].email1 = g(`cMail1_${i}`).value;
+        if (g(`cMail2_${i}`)) editingCustomers[i].email2 = g(`cMail2_${i}`).value;
+        if (g(`cBody_${i}`)) editingCustomers[i].customBody = g(`cBody_${i}`).value;
       }
     }
-
     function renderEditRows() {
       const box = document.getElementById("customerInputs");
       box.innerHTML = "";
       editingCustomers.forEach((c, idx) => {
         const div = document.createElement("div");
         div.className = "cust-card-edit";
-        const canDel = editingCustomers.length > 1;
         div.innerHTML = `
           <div class="cust-card-top">
             <span>${idx + 1}.</span>
             <input type="text" id="cName_${idx}" class="field-in" style="margin:0;" value="${escapeHtml(c.name)}" placeholder="Kundenname" />
-            ${canDel ? `<button type="button" class="del-btn" onclick="removeCustomerRow(${idx})">✕</button>` : ""}
+            ${editingCustomers.length > 1 ? `<button type="button" class="del-btn" onclick="removeCustomerRow(${idx})">✕</button>` : ""}
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+            <div><label class="mini-label">Preis „Streuen“ (€)</label><input type="text" inputmode="decimal" id="cPrice1_${idx}" class="field-in" style="margin:0;" value="${escapeHtml(c.priceStreuen || "")}" placeholder="z. B. 45,00" /></div>
+            <div><label class="mini-label">Preis „Schieben &amp; Streuen“ (€)</label><input type="text" inputmode="decimal" id="cPrice2_${idx}" class="field-in" style="margin:0;" value="${escapeHtml(c.priceSchieben || "")}" placeholder="z. B. 75,00" /></div>
           </div>
           <input type="email" id="cMail1_${idx}" class="field-in" value="${escapeHtml(c.email1 || "")}" placeholder="E-Mail 1 (optional)" />
           <input type="email" id="cMail2_${idx}" class="field-in" value="${escapeHtml(c.email2 || "")}" placeholder="E-Mail 2 (optional)" />
-          <textarea id="cBody_${idx}" class="field-in" style="min-height:60px;margin-bottom:0;" placeholder="Eigener Mail-Text für diesen Kunden (leer = Standard-Text)">${escapeHtml(c.customBody || "")}</textarea>
+          <textarea id="cBody_${idx}" class="field-in" style="min-height:58px;margin-bottom:0;" placeholder="Eigener Mail-Text (leer = Standard-Text)">${escapeHtml(c.customBody || "")}</textarea>
         `;
         box.appendChild(div);
       });
     }
-
-    function addCustomerRow() {
-      syncEditingInputs();
-      editingCustomers.push({ name: `Kunde ${editingCustomers.length + 1}`, email1: "", email2: "", customBody: "" });
-      renderEditRows();
-    }
-
-    function removeCustomerRow(idx) {
-      syncEditingInputs();
-      if (editingCustomers.length <= 1) return;
-      editingCustomers.splice(idx, 1);
-      renderEditRows();
-    }
-
+    function addCustomerRow() { syncEditingInputs(); editingCustomers.push({ name: `Kunde ${editingCustomers.length + 1}`, email1: "", email2: "", customBody: "", priceStreuen: "", priceSchieben: "" }); renderEditRows(); }
+    function removeCustomerRow(idx) { syncEditingInputs(); if (editingCustomers.length <= 1) return; editingCustomers.splice(idx, 1); renderEditRows(); }
     function saveCustomers() {
       syncEditingInputs();
       customers = editingCustomers.map((c, idx) => ({
-        name: c.name.trim() || `Kunde ${idx + 1}`,
-        email1: (c.email1 || "").trim(),
-        email2: (c.email2 || "").trim(),
-        customBody: (c.customBody || "").trim()
+        name: c.name.trim() || `Kunde ${idx + 1}`, priceStreuen: (c.priceStreuen || "").trim(), priceSchieben: (c.priceSchieben || "").trim(),
+        email1: (c.email1 || "").trim(), email2: (c.email2 || "").trim(), customBody: (c.customBody || "").trim()
       }));
       if (selectedCustomerIndex >= customers.length) selectedCustomerIndex = customers.length - 1;
       localStorage.setItem(K_CUSTOMERS, JSON.stringify(customers));
@@ -457,856 +368,425 @@
       document.getElementById("cfgAutoSend").checked = mailCfg.autoSend !== false;
       document.getElementById("mailModal").classList.add("open");
     }
-
     function saveMailSettings() {
       mailCfg = {
-        scriptUrl: document.getElementById("cfgScriptUrl").value.trim(),
-        ccEmail: document.getElementById("cfgCcEmail").value.trim(),
+        scriptUrl: document.getElementById("cfgScriptUrl").value.trim(), ccEmail: document.getElementById("cfgCcEmail").value.trim(),
         subjectTpl: document.getElementById("cfgSubject").value.trim() || "Winterdienst-Nachweis: {KUNDE} ({DATUM})",
-        bodyTpl: document.getElementById("cfgBody").value,
-        autoSend: document.getElementById("cfgAutoSend").checked
+        bodyTpl: document.getElementById("cfgBody").value, autoSend: document.getElementById("cfgAutoSend").checked
       };
       localStorage.setItem(K_MAIL_CFG, JSON.stringify(mailCfg));
       document.getElementById("mailModal").classList.remove("open");
     }
-
-    function applyPlaceholders(tpl, vars) {
-      return (tpl || "")
-        .replace(/\{KUNDE\}/gi, vars.kunde || "")
-        .replace(/\{DATUM\}/gi, vars.datum || "")
-        .replace(/\{UHRZEIT\}/gi, vars.uhrzeit || "")
-        .replace(/\{LEISTUNG\}/gi, vars.leistung || "")
-        .replace(/\{STRECKE\}/gi, vars.strecke || "");
+    function applyPlaceholders(tpl, v) {
+      return (tpl || "").replace(/\{KUNDE\}/gi, v.kunde || "").replace(/\{DATUM\}/gi, v.datum || "").replace(/\{UHRZEIT\}/gi, v.uhrzeit || "").replace(/\{LEISTUNG\}/gi, v.leistung || "").replace(/\{STRECKE\}/gi, v.strecke || "");
     }
 
     function locateOnce() {
       if (!navigator.geolocation) { setGpsStatus("❌ Browser unterstützt kein GPS", true); return; }
       navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          updateUserMarker(pos.coords.latitude, pos.coords.longitude);
-          map.setView([pos.coords.latitude, pos.coords.longitude], 17);
-          setGpsStatus(`📍 Standort gefunden (±${Math.round(pos.coords.accuracy)} m)`);
-        },
-        (err) => handleGpsError(err),
-        { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
+        (p) => { updateUserMarker(p.coords.latitude, p.coords.longitude); map.setView([p.coords.latitude, p.coords.longitude], 17); setGpsStatus(`📍 Standort gefunden (±${Math.round(p.coords.accuracy)} m)`); },
+        (e) => handleGpsError(e), { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 }
       );
     }
-
-    function centerOnUser() {
-      if (userMarker) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17));
-      else locateOnce();
-    }
-
+    function centerOnUser() { if (userMarker) map.setView(userMarker.getLatLng(), Math.max(map.getZoom(), 17)); else locateOnce(); }
     function updateUserMarker(lat, lon) {
-      if (!userMarker) {
-        userMarker = L.circleMarker([lat, lon], {
-          radius: 8, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1
-        }).addTo(map);
-      } else {
-        userMarker.setLatLng([lat, lon]);
-      }
+      if (!userMarker) userMarker = L.circleMarker([lat, lon], { radius: 8, fillColor: "#2563eb", color: "#fff", weight: 3, fillOpacity: 1 }).addTo(map);
+      else userMarker.setLatLng([lat, lon]);
     }
-
-    async function requestWakeLock() {
-      try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {}
-    }
-
-    function releaseWakeLock() {
-      if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
-    }
+    async function requestWakeLock() { try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+    function releaseWakeLock() { if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; } }
 
     function startTracking() {
       if (!navigator.geolocation) { alert("Dieser Browser unterstützt kein GPS."); return; }
-      coordinates = [];
-      firstPointAccuracy = null;
-      lastAccurateCoord = null;
-      totalDistanceMeters = 0;
-      endTime = null;
-      isTracking = true;
+      coordinates = []; firstPointAccuracy = null; lastAccurateCoord = null; totalDistanceMeters = 0; endTime = null; lastLoggedEntryId = null; isTracking = true;
       routeLine.setLatLngs([]);
       if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
       if (endMarker) { map.removeLayer(endMarker); endMarker = null; }
-
       document.getElementById("activeBadge").classList.add("show");
-      setGpsStatus("⏳ Suche GPS-Signal...");
-      updateStatsUI();
-      renderBottomControls();
-      requestWakeLock();
-      startGpsWatcher();
+      setGpsStatus("⏳ Suche GPS-Signal..."); updateStatsUI(); renderBottomControls(); requestWakeLock(); startGpsWatcher();
     }
-
     function startGpsWatcher() {
       if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          if (!isTracking) return;
-          const { latitude, longitude, accuracy } = pos.coords;
-          const accR = Math.round(accuracy);
-          updateUserMarker(latitude, longitude);
-          map.panTo([latitude, longitude]);
-
-          const maxAcc = coordinates.length === 0 ? 250 : 85;
-          if (accuracy > maxAcc) { setGpsStatus(`🟡 Schwaches GPS (±${accR} m) • ${coordinates.length} Pkt.`); return; }
-
-          if (coordinates.length === 1 && firstPointAccuracy > 50 && accuracy <= 35) {
-            coordinates[0] = { lat: latitude, lon: longitude };
-            firstPointAccuracy = accuracy;
-            lastAccurateCoord = { lat: latitude, lon: longitude };
-            routeLine.setLatLngs([[latitude, longitude]]);
-            if (startMarker) startMarker.setLatLng([latitude, longitude]);
-            setGpsStatus(`🟢 GPS aktiv (±${accR} m) • 1 Pkt.`);
-            return;
-          }
-
-          if (coordinates.length > 0) {
-            const prev = coordinates[coordinates.length - 1];
-            if (haversineMeters(prev.lat, prev.lon, latitude, longitude) < 3) {
-              setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`);
-              return;
-            }
-            if (accuracy <= 65 && lastAccurateCoord) {
-              totalDistanceMeters += haversineMeters(lastAccurateCoord.lat, lastAccurateCoord.lon, latitude, longitude);
-            }
-          } else {
-            firstPointAccuracy = accuracy;
-          }
-
-          if (accuracy <= 65) lastAccurateCoord = { lat: latitude, lon: longitude };
-          coordinates.push({ lat: latitude, lon: longitude });
-          routeLine.addLatLng([latitude, longitude]);
-
-          if (coordinates.length === 1) {
-            startMarker = L.circleMarker([latitude, longitude], {
-              radius: 8, fillColor: "#16a34a", color: "#fff", weight: 2.5, fillOpacity: 1
-            }).addTo(map).bindTooltip("Start");
-          }
-
-          setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`);
-          updateStatsUI();
-        },
-        (err) => handleGpsError(err),
-        { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 }
-      );
+      watchId = navigator.geolocation.watchPosition((pos) => {
+        if (!isTracking) return;
+        const { latitude, longitude, accuracy } = pos.coords, accR = Math.round(accuracy);
+        updateUserMarker(latitude, longitude); map.panTo([latitude, longitude]);
+        const maxAcc = coordinates.length === 0 ? 250 : 85;
+        if (accuracy > maxAcc) { setGpsStatus(`🟡 Schwaches GPS (±${accR} m) • ${coordinates.length} Pkt.`); return; }
+        if (coordinates.length === 1 && firstPointAccuracy > 50 && accuracy <= 35) {
+          coordinates[0] = { lat: latitude, lon: longitude }; firstPointAccuracy = accuracy; lastAccurateCoord = { lat: latitude, lon: longitude };
+          routeLine.setLatLngs([[latitude, longitude]]); if (startMarker) startMarker.setLatLng([latitude, longitude]);
+          setGpsStatus(`🟢 GPS aktiv (±${accR} m) • 1 Pkt.`); return;
+        }
+        if (coordinates.length > 0) {
+          const prev = coordinates[coordinates.length - 1];
+          if (haversineMeters(prev.lat, prev.lon, latitude, longitude) < 3) { setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`); return; }
+          if (accuracy <= 65 && lastAccurateCoord) totalDistanceMeters += haversineMeters(lastAccurateCoord.lat, lastAccurateCoord.lon, latitude, longitude);
+        } else { firstPointAccuracy = accuracy; }
+        if (accuracy <= 65) lastAccurateCoord = { lat: latitude, lon: longitude };
+        coordinates.push({ lat: latitude, lon: longitude }); routeLine.addLatLng([latitude, longitude]);
+        if (coordinates.length === 1) startMarker = L.circleMarker([latitude, longitude], { radius: 8, fillColor: "#16a34a", color: "#fff", weight: 2.5, fillOpacity: 1 }).addTo(map).bindTooltip("Start");
+        setGpsStatus(`🟢 GPS aktiv (±${accR} m) • ${coordinates.length} Pkt.`); updateStatsUI();
+      }, (e) => handleGpsError(e), { enableHighAccuracy: true, maximumAge: 2000, timeout: 15000 });
     }
-
     function handleGpsError(err) {
       if (err.code === 1) setGpsStatus("❌ GPS blockiert: iPhone Ortungsdienste → Safari-Websites prüfen", true);
       else if (err.code === 2) setGpsStatus("⚠️ Kein GPS-Empfang verfügbar", true);
       else setGpsStatus("⏳ GPS-Suche läuft...", false);
     }
-
     function stopTracking() {
-      isTracking = false;
-      endTime = new Date();
+      isTracking = false; endTime = new Date();
       if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
       releaseWakeLock();
-
       if (coordinates.length > 1) {
-        const last = coordinates[coordinates.length - 1];
-        endMarker = L.circleMarker([last.lat, last.lon], {
-          radius: 8, fillColor: "#dc2626", color: "#fff", weight: 2.5, fillOpacity: 1
-        }).addTo(map).bindTooltip("Ende");
+        const l = coordinates[coordinates.length - 1];
+        endMarker = L.circleMarker([l.lat, l.lon], { radius: 8, fillColor: "#dc2626", color: "#fff", weight: 2.5, fillOpacity: 1 }).addTo(map).bindTooltip("Ende");
       }
-
       const cust = customers[selectedCustomerIndex] || { name: "Kunde" };
-      tourLog.push({
-        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
-        sortTs: endTime.getTime(),
-        monthKey: `${endTime.getFullYear()}-${String(endTime.getMonth() + 1).padStart(2, "0")}`,
-        dateStr: formatDate(endTime),
-        timeStr: formatTime(endTime),
-        customer: cust.name,
-        service: selectedService
-      });
+      const entryId = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+      lastLoggedEntryId = entryId;
+      tourLog.push({ id: entryId, sortTs: endTime.getTime(), monthKey: `${endTime.getFullYear()}-${String(endTime.getMonth() + 1).padStart(2, "0")}`, dateStr: formatDate(endTime), timeStr: formatTime(endTime), customer: cust.name, service: selectedService });
       saveLog();
-
+      if (coordinates.length > 0) {
+        renderProofCanvas(coordinates.map((c) => ({ ...c })), new Date(endTime.getTime()), totalDistanceMeters, cust.name, selectedService)
+          .then((c) => saveProofThumb(entryId, makeThumbDataUrl(c))).catch(() => {});
+      }
       document.getElementById("activeBadge").classList.remove("show");
       setGpsStatus(`✅ Einsatz beendet & im Monat gespeichert (${coordinates.length} Pkt.)`);
-      updateStatsUI();
-      renderBottomControls();
+      updateStatsUI(); renderBottomControls();
     }
-
     function resetTour() {
-      if (!confirm("Aktuelle Kartenansicht zurücksetzen für neue Tour? (Der Einsatz bleibt in der Monatsübersicht gespeichert.)")) return;
-      isTracking = false;
-      if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
-      coordinates = []; firstPointAccuracy = null; lastAccurateCoord = null;
-      totalDistanceMeters = 0; endTime = null;
+      if (!confirm("Aktuelle Kartenansicht zurücksetzen für neue Tour? (Der Einsatz & das Bild bleiben im Monat gespeichert.)")) return;
+      isTracking = false; if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+      coordinates = []; firstPointAccuracy = null; lastAccurateCoord = null; totalDistanceMeters = 0; endTime = null; lastLoggedEntryId = null;
       routeLine.setLatLngs([]);
       if (startMarker) { map.removeLayer(startMarker); startMarker = null; }
       if (endMarker) { map.removeLayer(endMarker); endMarker = null; }
-      setGpsStatus("📍 Bereit – tippe auf „Einsatz starten“");
-      updateStatsUI();
-      renderBottomControls();
+      setGpsStatus("📍 Bereit – tippe auf „Einsatz starten“"); updateStatsUI(); renderBottomControls();
     }
-
     function updateStatsUI() {
-      const refDate = endTime || new Date();
-      document.getElementById("statDate").textContent = formatDate(refDate);
+      const d = endTime || new Date();
+      document.getElementById("statDate").textContent = formatDate(d);
       document.getElementById("statEndTime").textContent = endTime ? formatTime(endTime) : (isTracking ? "Läuft..." : "—");
       document.getElementById("statDistance").textContent = (totalDistanceMeters / 1000).toFixed(2).replace(".", ",") + " km";
     }
-
     function renderBottomControls() {
       const box = document.getElementById("bottomControls");
-      if (isTracking) {
-        box.innerHTML = `<button class="main-btn btn-red" onclick="stopTracking()">⏹ Einsatz beenden</button>`;
-      } else if (endTime !== null) {
+      if (isTracking) box.innerHTML = `<button class="main-btn btn-red" onclick="stopTracking()">⏹ Einsatz beenden</button>`;
+      else if (endTime !== null) {
         const cust = customers[selectedCustomerIndex] || {};
         const hasMail = Boolean((cust.email1 || "").trim() || (cust.email2 || "").trim());
         const canAuto = hasMail && Boolean((mailCfg.scriptUrl || "").trim()) && mailCfg.autoSend !== false;
-        const label = canAuto ? "📧 Nachweis-PDF erstellen & mailen" : "📄 Nachweis-PDF erstellen";
-        box.innerHTML = `
-          <button id="btnProof" class="main-btn btn-orange" onclick="createProof()">${label}</button>
-          <button class="secondary-btn" onclick="resetTour()">Neue Tour beginnen</button>
-        `;
-      } else {
-        box.innerHTML = `<button class="main-btn btn-green" onclick="startTracking()">▶ Einsatz starten</button>`;
+        box.innerHTML = `<button id="btnProof" class="main-btn btn-orange" onclick="createProof()">${canAuto ? "📧 Nachweis-PDF erstellen & mailen" : "📄 Nachweis-PDF erstellen"}</button><button class="secondary-btn" onclick="resetTour()">Neue Tour beginnen</button>`;
+      } else box.innerHTML = `<button class="main-btn btn-green" onclick="startTracking()">▶ Einsatz starten</button>`;
+    }
+
+    async function renderProofCanvas(coords, endDate, distMeters, custName, servName) {
+      const totalW = 1200, mapW = 1200, mapH = 880, footerH = 320;
+      const canvas = document.createElement("canvas"); canvas.width = totalW; canvas.height = mapH + footerH;
+      const ctx = canvas.getContext("2d");
+      let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
+      for (const c of coords) { if (c.lat < minLat) minLat = c.lat; if (c.lat > maxLat) maxLat = c.lat; if (c.lon < minLon) minLon = c.lon; if (c.lon > maxLon) maxLon = c.lon; }
+      const pTL = latLonToNorm(maxLat, minLon), pBR = latLonToNorm(minLat, maxLon);
+      const spanX = Math.max(0, pBR.x - pTL.x), spanY = Math.max(0, pBR.y - pTL.y);
+      const minNorm = 150 / (40075017 * Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180));
+      const reqW = Math.max(spanX / 0.80, minNorm), reqH = Math.max(spanY / 0.80, minNorm * (mapH / mapW));
+      const exactZoom = Math.min(18.8, Math.max(5, Math.min(Math.log2(mapW / (256 * reqW)), Math.log2(mapH / (256 * reqH)))));
+      const tileZoom = Math.min(18, Math.max(5, Math.ceil(exactZoom))), tileSize = 256 * Math.pow(2, exactZoom - tileZoom), nTiles = Math.pow(2, tileZoom);
+      const originX = ((pTL.x + pBR.x) / 2) * nTiles * tileSize - mapW / 2, originY = ((pTL.y + pBR.y) / 2) * nTiles * tileSize - mapH / 2;
+
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip(); ctx.fillStyle = "#e5e7eb"; ctx.fillRect(0, 0, mapW, mapH);
+      const sTX = Math.floor(originX / tileSize), eTX = Math.floor((originX + mapW - 1) / tileSize), sTY = Math.floor(originY / tileSize), eTY = Math.floor((originY + mapH - 1) / tileSize);
+      const jobs = [];
+      for (let tx = sTX; tx <= eTX; tx++) for (let ty = sTY; ty <= eTY; ty++) {
+        if (ty < 0 || ty >= nTiles) continue;
+        const wx = ((tx % nTiles) + nTiles) % nTiles, dx = tx * tileSize - originX, dy = ty * tileSize - originY;
+        jobs.push(loadTileWithFallback(tileZoom, wx, ty).then((img) => { if (img) ctx.drawImage(img, dx, dy, tileSize + 0.8, tileSize + 0.8); }));
       }
+      await Promise.all(jobs);
+
+      if (coords.length >= 2) {
+        const pts = coords.map((c) => { const n = latLonToNorm(c.lat, c.lon); return { x: n.x * nTiles * tileSize - originX, y: n.y * nTiles * tileSize - originY }; });
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.strokeStyle = "#fff"; ctx.lineWidth = 7; ctx.stroke();
+        ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y))); ctx.strokeStyle = "#f97316"; ctx.lineWidth = 4; ctx.stroke();
+      }
+      const fN = latLonToNorm(coords[0].lat, coords[0].lon);
+      drawPin(ctx, fN.x * nTiles * tileSize - originX, fN.y * nTiles * tileSize - originY, "#16a34a", "S");
+      if (coords.length > 1) { const lC = coords[coords.length - 1], lN = latLonToNorm(lC.lat, lC.lon); drawPin(ctx, lN.x * nTiles * tileSize - originX, lN.y * nTiles * tileSize - originY, "#dc2626", "E"); }
+      ctx.restore();
+
+      ctx.fillStyle = "#171c26"; ctx.fillRect(0, mapH, totalW, footerH); ctx.fillStyle = "#f97316"; ctx.fillRect(0, mapH, totalW, 8);
+      const dateStr = formatDate(endDate), endStr = formatTime(endDate), distStr = (distMeters / 1000).toFixed(2).replace(".", ",") + " km";
+      const padX = 50; let y = mapH + 58;
+      ctx.fillStyle = "#f97316"; ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText("WINTERDIENST-NACHWEIS", padX, y); y += 56;
+      drawField(ctx, "Kunde:", custName, padX, y, 165); y += 52;
+      drawField(ctx, "Leistung:", servName, padX, y, 165); y += 52;
+      drawField(ctx, "Datum:", dateStr, padX, y, 165); drawField(ctx, "Enduhrzeit:", endStr, 600, y, 175); y += 52;
+      drawField(ctx, "Strecke:", distStr, padX, y, 165);
+      return canvas;
     }
 
     async function createProof() {
       if (coordinates.length === 0) { alert("Es wurden noch keine GPS-Punkte aufgezeichnet."); return; }
-
-      const btn = document.getElementById("btnProof");
-      btn.disabled = true;
-      btn.textContent = "⏳ PDF wird erstellt...";
-
+      const btn = document.getElementById("btnProof"); btn.disabled = true; btn.textContent = "⏳ PDF wird erstellt...";
       try {
-        const totalW = 1200, mapW = 1200, mapH = 880, footerH = 320;
-        const canvas = document.createElement("canvas");
-        canvas.width = totalW; canvas.height = mapH + footerH;
-        const ctx = canvas.getContext("2d");
-
-        let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-        for (const c of coordinates) {
-          if (c.lat < minLat) minLat = c.lat;
-          if (c.lat > maxLat) maxLat = c.lat;
-          if (c.lon < minLon) minLon = c.lon;
-          if (c.lon > maxLon) maxLon = c.lon;
-        }
-
-        const pTopLeft = latLonToNorm(maxLat, minLon);
-        const pBotRight = latLonToNorm(minLat, maxLon);
-        const spanX = Math.max(0, pBotRight.x - pTopLeft.x);
-        const spanY = Math.max(0, pBotRight.y - pTopLeft.y);
-        const centerLat = (minLat + maxLat) / 2;
-        const metersWorld = 40075017 * Math.cos((centerLat * Math.PI) / 180);
-        const minNorm = 150 / metersWorld;
-
-        const reqW = Math.max(spanX / 0.80, minNorm);
-        const reqH = Math.max(spanY / 0.80, minNorm * (mapH / mapW));
-        const exactZoom = Math.min(18.8, Math.max(5, Math.min(Math.log2(mapW / (256 * reqW)), Math.log2(mapH / (256 * reqH)))));
-        const tileZoom = Math.min(18, Math.max(5, Math.ceil(exactZoom)));
-        const tileSize = 256 * Math.pow(2, exactZoom - tileZoom);
-        const nTiles = Math.pow(2, tileZoom);
-
-        const originX = ((pTopLeft.x + pBotRight.x) / 2) * nTiles * tileSize - mapW / 2;
-        const originY = ((pTopLeft.y + pBotRight.y) / 2) * nTiles * tileSize - mapH / 2;
-
-        ctx.save();
-        ctx.beginPath(); ctx.rect(0, 0, mapW, mapH); ctx.clip();
-        ctx.fillStyle = "#e5e7eb"; ctx.fillRect(0, 0, mapW, mapH);
-
-        const sTX = Math.floor(originX / tileSize), eTX = Math.floor((originX + mapW - 1) / tileSize);
-        const sTY = Math.floor(originY / tileSize), eTY = Math.floor((originY + mapH - 1) / tileSize);
-        const jobs = [];
-        for (let tx = sTX; tx <= eTX; tx++) {
-          for (let ty = sTY; ty <= eTY; ty++) {
-            if (ty < 0 || ty >= nTiles) continue;
-            const wx = ((tx % nTiles) + nTiles) % nTiles;
-            const dx = tx * tileSize - originX, dy = ty * tileSize - originY;
-            jobs.push(loadTileWithFallback(tileZoom, wx, ty).then((img) => { if (img) ctx.drawImage(img, dx, dy, tileSize + 0.8, tileSize + 0.8); }));
-          }
-        }
-        await Promise.all(jobs);
-
-        if (coordinates.length >= 2) {
-          const pts = coordinates.map((c) => {
-            const n = latLonToNorm(c.lat, c.lon);
-            return { x: n.x * nTiles * tileSize - originX, y: n.y * nTiles * tileSize - originY };
-          });
-          ctx.lineCap = "round"; ctx.lineJoin = "round";
-          ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-          ctx.strokeStyle = "#fff"; ctx.lineWidth = 7; ctx.stroke();
-          ctx.beginPath(); pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-          ctx.strokeStyle = "#f97316"; ctx.lineWidth = 4; ctx.stroke();
-        }
-
-        const fN = latLonToNorm(coordinates[0].lat, coordinates[0].lon);
-        drawPin(ctx, fN.x * nTiles * tileSize - originX, fN.y * nTiles * tileSize - originY, "#16a34a", "S");
-        if (coordinates.length > 1) {
-          const lC = coordinates[coordinates.length - 1];
-          const lN = latLonToNorm(lC.lat, lC.lon);
-          drawPin(ctx, lN.x * nTiles * tileSize - originX, lN.y * nTiles * tileSize - originY, "#dc2626", "E");
-        }
-        ctx.restore();
-
-        ctx.fillStyle = "#171c26"; ctx.fillRect(0, mapH, totalW, footerH);
-        ctx.fillStyle = "#f97316"; ctx.fillRect(0, mapH, totalW, 8);
-
         const cust = customers[selectedCustomerIndex] || { name: "Kunde", email1: "", email2: "", customBody: "" };
-        const dateStr = formatDate(endTime);
-        const endStr = formatTime(endTime);
-        const distStr = (totalDistanceMeters / 1000).toFixed(2).replace(".", ",") + " km";
-
-        const padX = 50;
-        let y = mapH + 58;
-        ctx.fillStyle = "#f97316";
-        ctx.font = "bold 32px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("WINTERDIENST-NACHWEIS", padX, y);
-        y += 56;
-        drawField(ctx, "Kunde:", cust.name, padX, y, 165); y += 52;
-        drawField(ctx, "Leistung:", selectedService, padX, y, 165); y += 52;
-        drawField(ctx, "Datum:", dateStr, padX, y, 165);
-        drawField(ctx, "Enduhrzeit:", endStr, 600, y, 175); y += 52;
-        drawField(ctx, "Strecke:", distStr, padX, y, 165);
-
+        const canvas = await renderProofCanvas(coordinates, endTime, totalDistanceMeters, cust.name, selectedService);
+        if (lastLoggedEntryId) await saveProofThumb(lastLoggedEntryId, makeThumbDataUrl(canvas));
+        const dateStr = formatDate(endTime), endStr = formatTime(endTime), distStr = (totalDistanceMeters / 1000).toFixed(2).replace(".", ",") + " km";
         const jpegBlob = await new Promise((r) => canvas.toBlob(r, "image/jpeg", 0.92));
         const jpegBytes = new Uint8Array(await jpegBlob.arrayBuffer());
-
-        generatedPdfBlob = buildPdfFromJpegPages([{ bytes: jpegBytes, w: totalW, h: mapH + footerH }], "283.46", "283.46");
-        const safeCust = cust.name.replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_") || "Kunde";
-        generatedPdfName = `${safeCust}_${dateStr}.pdf`;
-
+        generatedPdfBlob = buildPdfFromJpegPages([{ bytes: jpegBytes, w: 1200, h: 1200 }], "283.46", "283.46");
+        generatedPdfName = `${cust.name.replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_") || "Kunde"}_${dateStr}.pdf`;
         const recipients = [cust.email1, cust.email2].map((s) => (s || "").trim()).filter(Boolean);
         const vars = { kunde: cust.name, datum: dateStr, uhrzeit: endStr, leistung: selectedService, strecke: distStr };
-        const bodySource = (cust.customBody && cust.customBody.trim()) ? cust.customBody : mailCfg.bodyTpl;
-
-        currentMailPayload = {
-          to: recipients,
-          cc: mailCfg.ccEmail || "",
-          subject: applyPlaceholders(mailCfg.subjectTpl, vars),
-          body: applyPlaceholders(bodySource, vars),
-          fileName: generatedPdfName,
-          pdfBlob: generatedPdfBlob
-        };
+        currentMailPayload = { to: recipients, cc: mailCfg.ccEmail || "", subject: applyPlaceholders(mailCfg.subjectTpl, vars), body: applyPlaceholders((cust.customBody && cust.customBody.trim()) ? cust.customBody : mailCfg.bodyTpl, vars), fileName: generatedPdfName, pdfBlob: generatedPdfBlob };
 
         document.getElementById("proofImg").src = URL.createObjectURL(jpegBlob);
         document.getElementById("pdfFileNameBadge").textContent = `📄 ${generatedPdfName}`;
-
-        const mailBadge = document.getElementById("mailStatusBadge");
-        const btnManual = document.getElementById("btnManualMail");
-        mailBadge.style.display = "none";
-        btnManual.style.display = "none";
-
+        const mailBadge = document.getElementById("mailStatusBadge"), btnManual = document.getElementById("btnManualMail");
+        mailBadge.style.display = "none"; btnManual.style.display = "none";
         document.getElementById("proofModal").classList.add("open");
 
         if (recipients.length > 0 && mailCfg.scriptUrl) {
-          if (mailCfg.autoSend !== false) {
-            await sendCurrentPdfByEmail();
-          } else {
-            btnManual.style.display = "block";
-            btnManual.textContent = `📧 Mail senden (${recipients.join(", ")})`;
-          }
+          if (mailCfg.autoSend !== false) await sendCurrentPdfByEmail();
+          else { btnManual.style.display = "block"; btnManual.textContent = `📧 Mail senden (${recipients.join(", ")})`; }
         }
-      } catch (e) {
-        alert("Fehler beim Erstellen des PDFs: " + e.message);
-      } finally {
-        btn.disabled = false;
-        renderBottomControls();
-      }
+      } catch (e) { alert("Fehler beim Erstellen des PDFs: " + e.message); }
+      finally { btn.disabled = false; renderBottomControls(); }
     }
 
     async function sendCurrentPdfByEmail() {
-      if (!currentMailPayload || currentMailPayload.to.length === 0 || !mailCfg.scriptUrl) return;
-      const badge = document.getElementById("mailStatusBadge");
-      const btnManual = document.getElementById("btnManualMail");
-      badge.style.display = "block";
-      badge.className = "info-badge";
-      badge.textContent = `⏳ Sende E-Mail an ${currentMailPayload.to.join(", ")}...`;
-      btnManual.disabled = true;
-
+      if (!currentMailPayload || !currentMailPayload.to.length || !mailCfg.scriptUrl) return;
+      const badge = document.getElementById("mailStatusBadge"), btnManual = document.getElementById("btnManualMail");
+      badge.style.display = "block"; badge.className = "info-badge"; badge.textContent = `⏳ Sende E-Mail an ${currentMailPayload.to.join(", ")}...`; btnManual.disabled = true;
       try {
         const res = await postPdfToScript(currentMailPayload);
-        if (res.ok) {
-          badge.className = "info-badge ok";
-          badge.textContent = `✅ E-Mail gesendet an: ${currentMailPayload.to.join(", ")}`;
-          btnManual.style.display = "none";
-        } else {
-          throw new Error(res.error || "Unbekannter Fehler");
-        }
+        if (res.ok) { badge.className = "info-badge ok"; badge.textContent = `✅ E-Mail gesendet an: ${currentMailPayload.to.join(", ")}`; btnManual.style.display = "none"; }
+        else throw new Error(res.error || "Unbekannter Fehler");
       } catch (err) {
-        badge.className = "info-badge err";
-        badge.textContent = `❌ E-Mail-Fehler: ${err.message}`;
-        btnManual.style.display = "block";
-        btnManual.disabled = false;
+        badge.className = "info-badge err"; badge.textContent = `❌ E-Mail-Fehler: ${err.message}`; btnManual.style.display = "block"; btnManual.disabled = false;
       }
     }
-
-    async function postPdfToScript(payload) {
-      const pdfBytes = new Uint8Array(await payload.pdfBlob.arrayBuffer());
-      const body = JSON.stringify({
-        to: payload.to,
-        cc: payload.cc,
-        subject: payload.subject,
-        body: payload.body,
-        fileName: payload.fileName,
-        pdfBase64: uint8ToBase64(pdfBytes)
-      });
-
-      const resp = await fetch(mailCfg.scriptUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body,
-        redirect: "follow"
-      });
-      const text = await resp.text();
-      return JSON.parse(text);
+    async function postPdfToScript(p) {
+      const pdfBytes = new Uint8Array(await p.pdfBlob.arrayBuffer());
+      const resp = await fetch(mailCfg.scriptUrl, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ to: p.to, cc: p.cc, subject: p.subject, body: p.body, fileName: p.fileName, pdfBase64: uint8ToBase64(pdfBytes) }), redirect: "follow" });
+      return JSON.parse(await resp.text());
     }
+    async function shareProofPdf() { if (generatedPdfBlob) await shareOrDownloadBlob(generatedPdfBlob, generatedPdfName); }
+    function closeProofModal() { document.getElementById("proofModal").classList.remove("open"); }
 
-    async function shareProofPdf() {
-      if (!generatedPdfBlob) return;
-      await shareOrDownloadBlob(generatedPdfBlob, generatedPdfName);
-    }
-
-    function closeProofModal() {
-      document.getElementById("proofModal").classList.remove("open");
-    }
-
-    // --- Monatsübersicht, Nachtragen & Unterschrift ---
-    function openMonthModal() {
-      activeMonthDate = new Date();
-      toggleManualEntry(false);
-      renderMonthModal();
-      document.getElementById("monthModal").classList.add("open");
-      requestAnimationFrame(() => initSignaturePad());
-    }
-
-    function closeMonthModal() {
-      document.getElementById("monthModal").classList.remove("open");
-    }
-
-    function shiftMonth(delta) {
-      activeMonthDate = new Date(activeMonthDate.getFullYear(), activeMonthDate.getMonth() + delta, 1);
-      toggleManualEntry(false);
-      renderMonthModal();
-    }
-
-    function getActiveMonthKey() {
-      return `${activeMonthDate.getFullYear()}-${String(activeMonthDate.getMonth() + 1).padStart(2, "0")}`;
-    }
+    // --- Monatsübersicht (mit internem Umsatz) & sauberes Kunden-PDF ---
+    function openMonthModal() { activeMonthDate = new Date(); toggleManualEntry(false); renderMonthModal(); document.getElementById("monthModal").classList.add("open"); }
+    function closeMonthModal() { document.getElementById("monthModal").classList.remove("open"); }
+    function shiftMonth(d) { activeMonthDate = new Date(activeMonthDate.getFullYear(), activeMonthDate.getMonth() + d, 1); toggleManualEntry(false); renderMonthModal(); }
+    function getActiveMonthKey() { return `${activeMonthDate.getFullYear()}-${String(activeMonthDate.getMonth() + 1).padStart(2, "0")}`; }
 
     function renderMonthModal() {
-      const monthNames = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
-      document.getElementById("monthTitle").textContent = `${monthNames[activeMonthDate.getMonth()]} ${activeMonthDate.getFullYear()}`;
-
-      const select = document.getElementById("monthCustomerFilter");
-      const prevVal = select.value;
-      const monthKey = getActiveMonthKey();
-      const monthEntries = tourLog.filter((e) => e.monthKey === monthKey);
-
-      const nameSet = new Set(customers.map((c) => c.name));
-      monthEntries.forEach((e) => nameSet.add(e.customer));
-
-      select.innerHTML = `<option value="__ALL__">Alle Kunden anzeigen</option>`;
-      nameSet.forEach((name) => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        select.appendChild(opt);
-      });
-      if (prevVal && [...nameSet, "__ALL__"].includes(prevVal)) select.value = prevVal;
-
+      const names = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+      document.getElementById("monthTitle").textContent = `${names[activeMonthDate.getMonth()]} ${activeMonthDate.getFullYear()}`;
+      const sel = document.getElementById("monthCustomerFilter"), prev = sel.value, mk = getActiveMonthKey();
+      const set = new Set(customers.map((c) => c.name));
+      tourLog.filter((e) => e.monthKey === mk).forEach((e) => set.add(e.customer));
+      sel.innerHTML = `<option value="__ALL__">Alle Kunden anzeigen</option>`;
+      set.forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+      if (prev && [...set, "__ALL__"].includes(prev)) sel.value = prev;
       renderMonthTable();
     }
 
-    function renderMonthTable() {
-      const monthKey = getActiveMonthKey();
-      const filterCust = document.getElementById("monthCustomerFilter").value;
-      const entries = tourLog
-        .filter((e) => e.monthKey === monthKey && (filterCust === "__ALL__" || e.customer === filterCust))
-        .sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+    async function renderMonthTable() {
+      const mk = getActiveMonthKey(), filterCust = document.getElementById("monthCustomerFilter").value;
+      const allMonth = tourLog.filter((e) => e.monthKey === mk).sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+      const entries = allMonth.filter((e) => filterCust === "__ALL__" || e.customer === filterCust);
+      const thumbMap = await getProofThumbMap(entries.map((e) => e.id));
 
       const tbody = document.getElementById("monthTableBody");
       tbody.innerHTML = "";
-      if (entries.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#6b7280;padding:16px;">Keine Einsätze in diesem Monat.</td></tr>`;
+      if (!entries.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#6b7280;padding:16px;">Keine Einsätze in diesem Monat.</td></tr>`;
       } else {
         entries.forEach((e) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${escapeHtml(e.dateStr)}</td>
-            <td>${escapeHtml(e.timeStr)}</td>
-            <td><b>${escapeHtml(e.customer)}</b></td>
-            <td>${escapeHtml(e.service)}</td>
-            <td><button class="edit-btn" style="color:#dc2626;" onclick="deleteLogEntry(${e.id})">✕</button></td>
-          `;
+          const price = getEntryPrice(e), tr = document.createElement("tr");
+          tr.innerHTML = `<td>${escapeHtml(e.dateStr)}${thumbMap[e.id] ? " 🗺️" : ""}</td><td>${escapeHtml(e.timeStr.replace(" Uhr",""))}</td><td><b>${escapeHtml(e.customer)}</b></td><td>${escapeHtml(e.service)}</td><td style="text-align:right;font-weight:700;white-space:nowrap;">${formatEuro(price)}</td><td><button class="edit-btn" style="color:#dc2626;" onclick="deleteLogEntry(${e.id})">✕</button></td>`;
           tbody.appendChild(tr);
         });
       }
 
-      document.getElementById("monthCountInfo").textContent = `Gesamt: ${entries.length} Einsatz${entries.length === 1 ? "" : "e"}`;
+      document.getElementById("monthCountInfo").textContent = `Gesamt: ${entries.length} Einsätze (${entries.filter((e) => Boolean(thumbMap[e.id])).length} mit Karte)`;
 
-      const btnMail = document.getElementById("btnMonthMail");
-      const custObj = customers.find((c) => c.name === filterCust);
-      const hasMail = custObj && ((custObj.email1 || "").trim() || (custObj.email2 || "").trim());
+      // Interne Umsatz-Berechnung pro Kunde & Gesamt
+      const perCust = {}; let grandTotal = 0;
+      allMonth.forEach((e) => {
+        const pr = getEntryPrice(e); grandTotal += pr;
+        if (!perCust[e.customer]) perCust[e.customer] = { count: 0, sum: 0 };
+        perCust[e.customer].count++; perCust[e.customer].sum += pr;
+      });
+      const revBox = document.getElementById("monthRevenueBox");
+      if (!allMonth.length) {
+        revBox.innerHTML = `<div class="rev-title">Dein Umsatz (nur für dich sichtbar)</div><div style="color:#6b7280;">Noch keine Einsätze in diesem Monat.</div>`;
+      } else if (filterCust === "__ALL__") {
+        let html = `<div class="rev-title">Dein Umsatz pro Kunde &amp; Gesamt (nur intern)</div>`;
+        Object.keys(perCust).forEach((cName) => { html += `<div class="rev-row"><span>${escapeHtml(cName)} (${perCust[cName].count}×)</span><b>${formatEuro(perCust[cName].sum)}</b></div>`; });
+        html += `<div class="rev-total"><span>Gesamtumsatz (${allMonth.length} Einsätze)</span><span>${formatEuro(grandTotal)}</span></div>`;
+        revBox.innerHTML = html;
+      } else {
+        const cur = perCust[filterCust] || { count: 0, sum: 0 };
+        revBox.innerHTML = `<div class="rev-title">Dein Umsatz (nur intern)</div><div class="rev-row"><span>${escapeHtml(filterCust)} (${cur.count} Einsätze)</span><b>${formatEuro(cur.sum)}</b></div><div class="rev-total"><span>Gesamtumsatz alle Kunden (${allMonth.length}×)</span><span>${formatEuro(grandTotal)}</span></div>`;
+      }
+
+      const btnMail = document.getElementById("btnMonthMail"), cObj = customers.find((c) => c.name === filterCust);
+      const hasMail = cObj && ((cObj.email1 || "").trim() || (cObj.email2 || "").trim());
       btnMail.style.display = (filterCust !== "__ALL__" && hasMail && mailCfg.scriptUrl) ? "block" : "none";
     }
 
     function toggleManualEntry(force) {
-      const box = document.getElementById("manualEntryBox");
-      const show = typeof force === "boolean" ? force : box.style.display === "none";
+      const box = document.getElementById("manualEntryBox"), show = typeof force === "boolean" ? force : box.style.display === "none";
       if (show) {
-        const y = activeMonthDate.getFullYear();
-        const m = String(activeMonthDate.getMonth() + 1).padStart(2, "0");
-        const today = new Date();
-        const d = (today.getFullYear() === y && today.getMonth() === activeMonthDate.getMonth())
-          ? String(today.getDate()).padStart(2, "0") : "01";
+        const y = activeMonthDate.getFullYear(), m = String(activeMonthDate.getMonth() + 1).padStart(2, "0"), t = new Date();
+        const d = (t.getFullYear() === y && t.getMonth() === activeMonthDate.getMonth()) ? String(t.getDate()).padStart(2, "0") : "01";
         document.getElementById("manDate").value = `${y}-${m}-${d}`;
         if (!document.getElementById("manTime").value) document.getElementById("manTime").value = "06:00";
-
-        const sel = document.getElementById("manCustomer");
-        sel.innerHTML = "";
-        customers.forEach((c) => {
-          const opt = document.createElement("option");
-          opt.value = c.name;
-          opt.textContent = c.name;
-          sel.appendChild(opt);
-        });
-        const currentFilter = document.getElementById("monthCustomerFilter").value;
-        if (currentFilter !== "__ALL__" && customers.some((c) => c.name === currentFilter)) {
-          sel.value = currentFilter;
-        }
+        const sel = document.getElementById("manCustomer"); sel.innerHTML = "";
+        customers.forEach((c) => { const o = document.createElement("option"); o.value = c.name; o.textContent = c.name; sel.appendChild(o); });
+        const cf = document.getElementById("monthCustomerFilter").value;
+        if (cf !== "__ALL__" && customers.some((c) => c.name === cf)) sel.value = cf;
         box.style.display = "block";
-      } else {
-        box.style.display = "none";
-      }
+      } else box.style.display = "none";
     }
-
     function addManualEntry() {
-      const dateVal = document.getElementById("manDate").value;
-      const timeVal = document.getElementById("manTime").value || "06:00";
-      const custVal = document.getElementById("manCustomer").value;
-      const servVal = document.getElementById("manService").value;
-      if (!dateVal || !custVal) {
-        alert("Bitte Datum und Kunde auswählen.");
-        return;
-      }
-      const [yyyy, mm, dd] = dateVal.split("-");
-      const dt = new Date(`${dateVal}T${timeVal}:00`);
-      tourLog.push({
-        id: Date.now() * 1000 + Math.floor(Math.random() * 1000),
-        sortTs: isNaN(dt.getTime()) ? Date.now() : dt.getTime(),
-        monthKey: `${yyyy}-${mm}`,
-        dateStr: `${dd}.${mm}.${yyyy}`,
-        timeStr: `${timeVal} Uhr`,
-        customer: custVal,
-        service: servVal
-      });
-      saveLog();
-      activeMonthDate = new Date(Number(yyyy), Number(mm) - 1, 1);
-      toggleManualEntry(false);
-      renderMonthModal();
+      const dV = document.getElementById("manDate").value, tV = document.getElementById("manTime").value || "06:00", cV = document.getElementById("manCustomer").value, sV = document.getElementById("manService").value;
+      if (!dV || !cV) { alert("Bitte Datum und Kunde auswählen."); return; }
+      const [yyyy, mm, dd] = dV.split("-"), dt = new Date(`${dV}T${tV}:00`);
+      tourLog.push({ id: Date.now() * 1000 + Math.floor(Math.random() * 1000), sortTs: isNaN(dt.getTime()) ? Date.now() : dt.getTime(), monthKey: `${yyyy}-${mm}`, dateStr: `${dd}.${mm}.${yyyy}`, timeStr: `${tV} Uhr`, customer: cV, service: sV });
+      saveLog(); activeMonthDate = new Date(Number(yyyy), Number(mm) - 1, 1); toggleManualEntry(false); renderMonthModal();
     }
-
     function deleteLogEntry(id) {
       if (!confirm("Diesen Eintrag aus der Monatsübersicht löschen?")) return;
-      tourLog = tourLog.filter((e) => e.id !== id);
-      saveLog();
-      renderMonthTable();
+      tourLog = tourLog.filter((e) => e.id !== id); saveLog(); deleteProofThumb(id); renderMonthTable();
     }
+    function loadDataUrlImg(u) { return new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = u; }); }
 
-    function initSignaturePad() {
-      const canvas = document.getElementById("sigCanvas");
-      if (sigInitialized) return;
-      const rect = canvas.getBoundingClientRect();
-      if (rect.width === 0) return;
-
-      canvas.width = Math.round(rect.width * 2);
-      canvas.height = Math.round(rect.height * 2);
-      const ctx = canvas.getContext("2d");
-      ctx.scale(2, 2);
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      ctx.strokeStyle = "#111827";
-
-      const getPos = (ev) => {
-        const r = canvas.getBoundingClientRect();
-        return { x: ev.clientX - r.left, y: ev.clientY - r.top };
-      };
-
-      canvas.addEventListener("pointerdown", (ev) => {
-        isDrawingSig = true;
-        hasSignature = true;
-        canvas.setPointerCapture(ev.pointerId);
-        const p = getPos(ev);
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-      });
-      canvas.addEventListener("pointermove", (ev) => {
-        if (!isDrawingSig) return;
-        const p = getPos(ev);
-        ctx.lineTo(p.x, p.y);
-        ctx.stroke();
-      });
-      const stopDraw = () => { isDrawingSig = false; };
-      canvas.addEventListener("pointerup", stopDraw);
-      canvas.addEventListener("pointercancel", stopDraw);
-      sigInitialized = true;
-    }
-
-    function clearSignature() {
-      const canvas = document.getElementById("sigCanvas");
-      const ctx = canvas.getContext("2d");
-      ctx.save();
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.restore();
-      hasSignature = false;
-    }
-
+    // Kunden-PDF komplett OHNE Preise & Umsatz
     async function exportMonthPdf(sendByEmail) {
-      const monthKey = getActiveMonthKey();
-      const filterCust = document.getElementById("monthCustomerFilter").value;
-      const entries = tourLog
-        .filter((e) => e.monthKey === monthKey && (filterCust === "__ALL__" || e.customer === filterCust))
-        .sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+      const mk = getActiveMonthKey(), filterCust = document.getElementById("monthCustomerFilter").value;
+      const entries = tourLog.filter((e) => e.monthKey === mk && (filterCust === "__ALL__" || e.customer === filterCust)).sort((a, b) => (a.sortTs ?? a.id) - (b.sortTs ?? b.id));
+      if (!entries.length) { alert("Für diesen Monat gibt es keine Einträge zum Exportieren."); return; }
 
-      if (entries.length === 0) {
-        alert("Für diesen Monat gibt es keine Einträge zum Exportieren.");
-        return;
-      }
+      const btnExp = document.getElementById("btnMonthExport"), btnMail = document.getElementById("btnMonthMail");
+      btnExp.disabled = true; btnMail.disabled = true; btnExp.textContent = "⏳ Monats-PDF wird erstellt...";
+      try {
+        const thumbMap = await getProofThumbMap(entries.map((e) => e.id)), imgEntries = entries.filter((e) => Boolean(thumbMap[e.id]));
+        const monthTitle = document.getElementById("monthTitle").textContent, custLabel = filterCust === "__ALL__" ? "Alle Kunden" : filterCust;
+        const pageW = 1240, pageH = 1754, pages = [];
+        let rowIdx = 0, pageNum = 1, sigDrawn = false;
 
-      const monthTitle = document.getElementById("monthTitle").textContent;
-      const pageW = 1240, pageH = 1754;
-      const pages = [];
+        while (rowIdx < entries.length || !sigDrawn) {
+          const c = document.createElement("canvas"); c.width = pageW; c.height = pageH;
+          const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, pageW, pageH);
+          ctx.fillStyle = "#f97316"; ctx.fillRect(0, 0, pageW, 14);
+          ctx.fillStyle = "#111827"; ctx.font = "bold 38px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText("WINTERDIENST – MONATSÜBERSICHT", 70, 88);
+          ctx.fillStyle = "#4b5563"; ctx.font = "600 24px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(`Monat: ${monthTitle}   |   Kunde: ${custLabel}   |   Einsätze: ${entries.length}`, 70, 132);
 
-      let rowIdx = 0;
-      let pageNum = 1;
-      let sigDrawn = false;
+          let y = 185;
+          if (rowIdx < entries.length) {
+            ctx.fillStyle = "#171c26"; ctx.fillRect(70, y, pageW - 140, 48);
+            ctx.fillStyle = "#fff"; ctx.font = "bold 22px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Datum", 90, y + 32); ctx.fillText("Uhrzeit", 270, y + 32); ctx.fillText("Kunde", 450, y + 32); ctx.fillText("Einsatzart", 830, y + 32); y += 48;
+            while (rowIdx < entries.length && y < 1390) {
+              const e = entries[rowIdx];
+              ctx.fillStyle = rowIdx % 2 === 0 ? "#f8fafc" : "#fff"; ctx.fillRect(70, y, pageW - 140, 46);
+              ctx.fillStyle = "#111827"; ctx.font = "500 21px -apple-system, BlinkMacSystemFont, sans-serif";
+              ctx.fillText(e.dateStr, 90, y + 30); ctx.fillText(e.timeStr, 270, y + 30); ctx.fillText(e.customer.slice(0, 26), 450, y + 30); ctx.fillText(e.service, 830, y + 30);
+              y += 46; rowIdx++;
+            }
+          }
+          if (rowIdx >= entries.length && y <= 1430) {
+            const sigY = Math.max(y + 70, 1410);
+            ctx.fillStyle = "#f9fafb"; ctx.fillRect(70, sigY, pageW - 140, 180);
+            ctx.strokeStyle = "#d1d5db"; ctx.lineWidth = 2; ctx.strokeRect(70, sigY, pageW - 140, 180);
+            ctx.strokeStyle = "#374151"; ctx.beginPath(); ctx.moveTo(110, sigY + 120); ctx.lineTo(480, sigY + 120); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(600, sigY + 120); ctx.lineTo(1130, sigY + 120); ctx.stroke();
+            ctx.fillStyle = "#374151"; ctx.font = "600 20px -apple-system, BlinkMacSystemFont, sans-serif";
+            ctx.fillText("Ort, Datum", 110, sigY + 152); ctx.fillText("Unterschrift Kunde", 600, sigY + 152);
+            sigDrawn = true;
+          }
+          ctx.fillStyle = "#9ca3af"; ctx.font = "500 18px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(`Seite ${pageNum}`, pageW - 140, pageH - 32); pageNum++;
+          const jb = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.90));
+          pages.push({ bytes: new Uint8Array(await jb.arrayBuffer()), w: pageW, h: pageH });
+        }
 
-      while (rowIdx < entries.length || !sigDrawn) {
-        const c = document.createElement("canvas");
-        c.width = pageW; c.height = pageH;
-        const ctx = c.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, pageW, pageH);
-
-        ctx.fillStyle = "#f97316";
-        ctx.fillRect(0, 0, pageW, 14);
-        ctx.fillStyle = "#111827";
-        ctx.font = "bold 38px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText("WINTERDIENST – MONATSÜBERSICHT", 70, 88);
-
-        ctx.fillStyle = "#4b5563";
-        ctx.font = "600 24px -apple-system, BlinkMacSystemFont, sans-serif";
-        const custLabel = filterCust === "__ALL__" ? "Alle Kunden" : filterCust;
-        ctx.fillText(`Monat: ${monthTitle}   |   Kunde: ${custLabel}   |   Einsätze: ${entries.length}`, 70, 132);
-
-        let y = 185;
-        if (rowIdx < entries.length) {
-          ctx.fillStyle = "#171c26";
-          ctx.fillRect(70, y, pageW - 140, 48);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "bold 22px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText("Datum", 90, y + 32);
-          ctx.fillText("Uhrzeit", 270, y + 32);
-          ctx.fillText("Kunde", 450, y + 32);
-          ctx.fillText("Einsatzart", 830, y + 32);
-          y += 48;
-
-          while (rowIdx < entries.length && y < 1410) {
-            const e = entries[rowIdx];
-            ctx.fillStyle = rowIdx % 2 === 0 ? "#f8fafc" : "#ffffff";
-            ctx.fillRect(70, y, pageW - 140, 46);
-            ctx.fillStyle = "#111827";
-            ctx.font = "500 21px -apple-system, BlinkMacSystemFont, sans-serif";
-            ctx.fillText(e.dateStr, 90, y + 30);
-            ctx.fillText(e.timeStr, 270, y + 30);
-            ctx.fillText(e.customer.slice(0, 26), 450, y + 30);
-            ctx.fillText(e.service, 830, y + 30);
-            y += 46;
-            rowIdx++;
+        if (imgEntries.length > 0) {
+          const perPage = 12, cols = 3, cellSize = 335, gapX = 40, marginX = (pageW - (cols * cellSize + (cols - 1) * gapX)) / 2, startY = 175, labelH = 26, gapY = 22;
+          for (let off = 0; off < imgEntries.length; off += perPage) {
+            const slice = imgEntries.slice(off, off + perPage), c = document.createElement("canvas"); c.width = pageW; c.height = pageH;
+            const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, pageW, pageH);
+            ctx.fillStyle = "#f97316"; ctx.fillRect(0, 0, pageW, 14);
+            ctx.fillStyle = "#111827"; ctx.font = "bold 36px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText("WINTERDIENST – ROUTENNACHWEISE", 70, 86);
+            ctx.fillStyle = "#4b5563"; ctx.font = "600 22px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(`Monat: ${monthTitle}   |   Kunde: ${custLabel}   |   Kartenbilder: ${imgEntries.length}`, 70, 128);
+            const loaded = await Promise.all(slice.map((e) => loadDataUrlImg(thumbMap[e.id])));
+            slice.forEach((e, idx) => {
+              const x = marginX + (idx % cols) * (cellSize + gapX), boxTop = startY + Math.floor(idx / cols) * (labelH + cellSize + gapY);
+              ctx.fillStyle = "#374151"; ctx.font = "bold 17px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(`${e.dateStr} • ${e.timeStr}`, x, boxTop + 18);
+              if (loaded[idx]) ctx.drawImage(loaded[idx], x, boxTop + labelH, cellSize, cellSize);
+              ctx.strokeStyle = "#d1d5db"; ctx.lineWidth = 2; ctx.strokeRect(x, boxTop + labelH, cellSize, cellSize);
+            });
+            ctx.fillStyle = "#9ca3af"; ctx.font = "500 18px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(`Seite ${pageNum}`, pageW - 140, pageH - 32); pageNum++;
+            const jb = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.88));
+            pages.push({ bytes: new Uint8Array(await jb.arrayBuffer()), w: pageW, h: pageH });
           }
         }
 
-        if (rowIdx >= entries.length && y <= 1460) {
-          const sigY = Math.max(y + 90, 1430);
-          ctx.strokeStyle = "#374151";
-          ctx.lineWidth = 2;
-
-          ctx.beginPath(); ctx.moveTo(70, sigY + 110); ctx.lineTo(420, sigY + 110); ctx.stroke();
-          ctx.fillStyle = "#374151";
-          ctx.font = "600 21px -apple-system, BlinkMacSystemFont, sans-serif";
-          ctx.fillText(`Datum: ${formatDate(new Date())}`, 70, sigY + 145);
-
-          if (hasSignature) {
-            const sigCanvas = document.getElementById("sigCanvas");
-            ctx.drawImage(sigCanvas, 650, sigY - 25, 480, 130);
-          }
-          ctx.beginPath(); ctx.moveTo(650, sigY + 110); ctx.lineTo(1170, sigY + 110); ctx.stroke();
-          ctx.fillText("Unterschrift Kunde", 650, sigY + 145);
-          sigDrawn = true;
-        }
-
-        ctx.fillStyle = "#9ca3af";
-        ctx.font = "500 18px -apple-system, BlinkMacSystemFont, sans-serif";
-        ctx.fillText(`Seite ${pageNum}`, pageW - 140, pageH - 40);
-        pageNum++;
-
-        const jBlob = await new Promise((r) => c.toBlob(r, "image/jpeg", 0.90));
-        pages.push({ bytes: new Uint8Array(await jBlob.arrayBuffer()), w: pageW, h: pageH });
-      }
-
-      const pdfBlob = buildPdfFromJpegPages(pages, "595.28", "841.89");
-      const safeCust = (filterCust === "__ALL__" ? "Alle_Kunden" : filterCust).replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_");
-      const fileName = `Monatsuebersicht_${safeCust}_${monthKey}.pdf`;
-
-      if (sendByEmail) {
-        const custObj = customers.find((c) => c.name === filterCust);
-        const recipients = custObj ? [custObj.email1, custObj.email2].map((s) => (s || "").trim()).filter(Boolean) : [];
-        if (recipients.length === 0 || !mailCfg.scriptUrl) {
-          alert("Keine E-Mail-Adresse oder Google-Script-URL hinterlegt.");
-          return;
-        }
-        const btn = document.getElementById("btnMonthMail");
-        btn.disabled = true;
-        btn.textContent = "⏳ Sende Monats-PDF...";
-        try {
-          const res = await postPdfToScript({
-            to: recipients,
-            cc: mailCfg.ccEmail || "",
-            subject: `Winterdienst-Monatsübersicht ${monthTitle} – ${filterCust}`,
-            body: `Guten Tag,\n\nanbei erhalten Sie die Winterdienst-Monatsübersicht für ${monthTitle} (${entries.length} Einsätze).\n\nMit freundlichen Grüßen`,
-            fileName,
-            pdfBlob
-          });
-          if (res.ok) alert(`✅ Monatsübersicht per E-Mail gesendet an:\n${recipients.join(", ")}`);
+        const pdfBlob = buildPdfFromJpegPages(pages, "595.28", "841.89");
+        const fileName = `Monatsuebersicht_${(filterCust === "__ALL__" ? "Alle_Kunden" : filterCust).replace(/[\/\\:*?"<>|]/g, "-").trim().replace(/\s+/g, "_")}_${mk}.pdf`;
+        if (sendByEmail) {
+          const cObj = customers.find((c) => c.name === filterCust), rec = cObj ? [cObj.email1, cObj.email2].map((s) => (s || "").trim()).filter(Boolean) : [];
+          if (!rec.length || !mailCfg.scriptUrl) { alert("Keine E-Mail-Adresse oder Google-Script-URL hinterlegt."); return; }
+          btnMail.textContent = "⏳ Sende Monats-PDF...";
+          const res = await postPdfToScript({ to: rec, cc: mailCfg.ccEmail || "", subject: `Winterdienst-Monatsübersicht ${monthTitle} – ${filterCust}`, body: `Guten Tag,\n\nanbei erhalten Sie die Winterdienst-Monatsübersicht für ${monthTitle} (${entries.length} Einsätze inkl. Routennachweisen).\n\nMit freundlichen Grüßen`, fileName, pdfBlob });
+          if (res.ok) alert(`✅ Monatsübersicht per E-Mail gesendet an:\n${rec.join(", ")}`);
           else throw new Error(res.error || "Fehler");
-        } catch (err) {
-          alert("❌ Fehler beim E-Mail-Versand: " + err.message);
-        } finally {
-          btn.disabled = false;
-          btn.textContent = "📧 Monats-PDF an Kunden mailen";
-        }
-      } else {
-        await shareOrDownloadBlob(pdfBlob, fileName);
-      }
+        } else await shareOrDownloadBlob(pdfBlob, fileName);
+      } catch (err) { alert("❌ Fehler: " + err.message); }
+      finally { btnExp.disabled = false; btnMail.disabled = false; btnExp.textContent = "📄 Monats-PDF erstellen / teilen"; btnMail.textContent = "📧 Monats-PDF an Kunden mailen"; }
     }
 
     function buildPdfFromJpegPages(pages, ptW, ptH) {
-      const enc = new TextEncoder();
-      const parts = [];
-      const offsets = [0];
-      let byteLen = 0;
-      function pushBytes(u8) { parts.push(u8); byteLen += u8.length; }
-      function pushStr(s) { pushBytes(enc.encode(s)); }
-
-      pushBytes(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
-
-      offsets.push(byteLen);
-      pushStr("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
-
-      const kids = pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ");
-      offsets.push(byteLen);
-      pushStr(`2 0 obj\n<< /Type /Pages /Kids [${kids}] /Count ${pages.length} >>\nendobj\n`);
-
+      const enc = new TextEncoder(), parts = [], offsets = [0]; let byteLen = 0;
+      const pb = (u) => { parts.push(u); byteLen += u.length; }, ps = (s) => pb(enc.encode(s));
+      pb(new Uint8Array([0x25,0x50,0x44,0x46,0x2d,0x31,0x2e,0x34,0x0a,0x25,0xe2,0xe3,0xcf,0xd3,0x0a]));
+      offsets.push(byteLen); ps("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+      offsets.push(byteLen); ps(`2 0 obj\n<< /Type /Pages /Kids [${pages.map((_, i) => `${3 + i * 3} 0 R`).join(" ")}] /Count ${pages.length} >>\nendobj\n`);
       pages.forEach((p, i) => {
-        const pObj = 3 + i * 3, imObj = 4 + i * 3, cObj = 5 + i * 3;
-        offsets.push(byteLen);
-        pushStr(`${pObj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${imObj} 0 R >> >> /Contents ${cObj} 0 R >>\nendobj\n`);
-
-        offsets.push(byteLen);
-        pushStr(`${imObj} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`);
-        pushBytes(p.bytes);
-        pushStr("\nendstream\nendobj\n");
-
-        const content = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q`;
-        offsets.push(byteLen);
-        pushStr(`${cObj} 0 obj\n<< /Length ${content.length} >>\nstream\n${content}\nendstream\nendobj\n`);
+        const pO = 3 + i * 3, iO = 4 + i * 3, cO = 5 + i * 3;
+        offsets.push(byteLen); ps(`${pO} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${iO} 0 R >> >> /Contents ${cO} 0 R >>\nendobj\n`);
+        offsets.push(byteLen); ps(`${iO} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${p.w} /Height ${p.h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${p.bytes.length} >>\nstream\n`); pb(p.bytes); ps("\nendstream\nendobj\n");
+        const ct = `q ${ptW} 0 0 ${ptH} 0 0 cm /Im0 Do Q`;
+        offsets.push(byteLen); ps(`${cO} 0 obj\n<< /Length ${ct.length} >>\nstream\n${ct}\nendstream\nendobj\n`);
       });
-
-      const totalObjs = 3 + pages.length * 3;
-      const xrefPos = byteLen;
-      pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
-      for (let i = 1; i < totalObjs; i++) {
-        pushStr(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
-      }
-      pushStr(`trailer\n<< /Size ${totalObjs} /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`);
+      const tot = 3 + pages.length * 3, xref = byteLen;
+      ps(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+      for (let i = 1; i < tot; i++) ps(String(offsets[i]).padStart(10, "0") + " 00000 n \n");
+      ps(`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
       return new Blob(parts, { type: "application/pdf" });
     }
-
     async function shareOrDownloadBlob(blob, fileName) {
       const file = new File([blob], fileName, { type: "application/pdf" });
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: fileName }); return; }
-        catch (err) { if (err.name === "AbortError") return; }
+        try { await navigator.share({ files: [file], title: fileName }); return; } catch (e) { if (e.name === "AbortError") return; }
       }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = fileName; a.click();
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fileName; a.click();
     }
-
-    function drawField(ctx, label, value, x, y, valueOffset) {
-      ctx.fillStyle = "#9ca3af";
-      ctx.font = "500 26px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(label, x, y);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "600 30px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(value, x + valueOffset, y);
-    }
-
-    function drawPin(ctx, x, y, color, text) {
-      ctx.save();
-      ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill();
-      ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fillStyle = color; ctx.fill();
-      ctx.fillStyle = "#fff";
-      ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillText(text, x, y + 1);
-      ctx.restore();
-    }
-
-    function loadTileWithFallback(z, x, y) {
-      return loadImageCORS(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`)
-        .catch(() => loadImageCORS(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`))
-        .catch(() => null);
-    }
-
-    function loadImageCORS(url) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.onload = () => resolve(img);
-        img.onerror = () => reject(new Error("Tile error"));
-        img.src = url;
-      });
-    }
-
-    function uint8ToBase64(u8) {
-      let bin = "";
-      const chunk = 0x8000;
-      for (let i = 0; i < u8.length; i += chunk) bin += String.fromCharCode.apply(null, u8.subarray(i, i + chunk));
-      return btoa(bin);
-    }
-
-    function latLonToNorm(lat, lon) {
-      const x = (lon + 180) / 360;
-      const rad = (lat * Math.PI) / 180;
-      const y = (1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2;
-      return { x, y };
-    }
-
-    function haversineMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    }
-
-    function formatDate(d) {
-      return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`;
-    }
-
-    function formatTime(d) {
-      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} Uhr`;
-    }
-
-    function escapeHtml(str) {
-      return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    }
+    function drawField(ctx, l, v, x, y, off) { ctx.fillStyle = "#9ca3af"; ctx.font = "500 26px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(l, x, y); ctx.fillStyle = "#fff"; ctx.font = "600 30px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.fillText(v, x + off, y); }
+    function drawPin(ctx, x, y, col, txt) { ctx.save(); ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fillStyle = "#fff"; ctx.fill(); ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.fillStyle = col; ctx.fill(); ctx.fillStyle = "#fff"; ctx.font = "bold 14px -apple-system, BlinkMacSystemFont, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(txt, x, y + 1); ctx.restore(); }
+    function loadTileWithFallback(z, x, y) { return loadImageCORS(`https://tile.openstreetmap.org/${z}/${x}/${y}.png`).catch(() => loadImageCORS(`https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`)).catch(() => null); }
+    function loadImageCORS(u) { return new Promise((res, rej) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => res(i); i.onerror = () => rej(new Error("Tile")); i.src = u; }); }
+    function uint8ToBase64(u8) { let b = ""; for (let i = 0; i < u8.length; i += 0x8000) b += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(b); }
+    function latLonToNorm(lat, lon) { const r = (lat * Math.PI) / 180; return { x: (lon + 180) / 360, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 }; }
+    function haversineMeters(a, b, c, d) { const R = 6371000, tr = (x) => (x * Math.PI) / 180, dL = tr(c - a), dO = tr(d - b), x = Math.sin(dL / 2) ** 2 + Math.cos(tr(a)) * Math.cos(tr(c)) * Math.sin(dO / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x)); }
+    function formatDate(d) { return `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.${d.getFullYear()}`; }
+    function formatTime(d) { return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")} Uhr`; }
+    function escapeHtml(s) { return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   </script>
 </body>
 </html>
